@@ -1,0 +1,1 @@
+{"doc":" Event that is published when the system configuration changes.\n\n @author johnniang\n @since 2.21.0\n","fields":[{"name":"oldData","doc":" Old configuration data. Unmodifiable.\n"},{"name":"newData","doc":" New configuration data. Unmodifiable.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":" Service for {@link Post}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"getByUsername","paramTypes":["java.lang.String","java.lang.String"],"doc":" Get post by username.\n\n @param postName is post name.\n @param username is username.\n @return full post data or empty.\n"}],"constructors":[]}

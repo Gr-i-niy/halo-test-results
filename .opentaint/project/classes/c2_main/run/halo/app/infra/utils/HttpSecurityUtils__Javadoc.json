@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"secureHttpClient","paramTypes":[],"doc":" Create a secure HttpClient that blocks connections to private, local, and special-use IP\n addresses to prevent SSRF attacks.\n\n @return a configured HttpClient instance with security measures in place\n"}],"constructors":[]}

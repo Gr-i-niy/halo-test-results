@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"isDevelopmentMode","paramTypes":["run.halo.app.core.extension.Plugin"],"doc":" Determine if the plugin is in development mode. Currently, we detect it from annotations.\n\n @param plugin is a manifest about plugin.\n @return true if the plugin  is in development mode; false otherwise.\n"}],"constructors":[]}

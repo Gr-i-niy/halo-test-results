@@ -1,0 +1,67 @@
+rules:
+  - id: halo-ssrf-spring-sinks
+    options:
+      lib: true
+    severity: NOTE
+    message: Outbound HTTP request with externally controlled URI/URL
+    metadata:
+      short-description: Halo SSRF sinks (WebClient / RestTemplate / java.net + built-in generic)
+      full-description: |-
+        Sinks for SSRF in Halo. Combines the patterns from the built-in
+        `java-ssrf-sink` rule with Halo-specific Spring `WebClient` sinks.
+        OpenTaint's join mode only supports a single right-hand sink rule, so
+        this consolidates everything into one library rule.
+    languages:
+      - java
+    mode: taint
+    pattern-sinks:
+      # ---- Built-in generic SSRF sinks (mirrored from java/lib/generic/ssrf-sinks.yaml) ----
+      - patterns:
+          - pattern-either:
+              - pattern: new URL($UNTRUSTED).$FUNC(...)
+              - pattern: (java.net.URL $URL).$FUNC(..., $UNTRUSTED, ...)
+              - pattern: URI.create($UNTRUSTED).toURL().$FUNC()
+              - pattern: new InetSocketAddress($UNTRUSTED, ...)
+              - pattern: java.sql.DriverManager.getConnection($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).$REQ((java.net.URI $UNTRUSTED), ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).$REQ((java.lang.String $UNTRUSTED), ...)
+          - metavariable-pattern:
+              metavariable: $FUNC
+              pattern-either:
+                - pattern: connect
+                - pattern: GetContent
+                - pattern: openConnection
+                - pattern: openStream
+                - pattern: getContent
+      # ---- Halo-specific Spring WebClient sinks ----
+      # WebClient.UriSpec.uri(...) with various argument shapes
+      - patterns:
+          - pattern-either:
+              - pattern: (org.springframework.web.reactive.function.client.WebClient.RequestHeadersUriSpec $S).uri($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.reactive.function.client.WebClient.RequestBodyUriSpec $S).uri($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.reactive.function.client.WebClient.UriSpec $S).uri($UNTRUSTED, ...)
+          - focus-metavariable: $UNTRUSTED
+      # Broader RestTemplate sinks (named methods, in case the generic $REQ
+      # variant misses overloads)
+      - patterns:
+          - pattern-either:
+              - pattern: (org.springframework.web.client.RestTemplate $T).getForObject($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).getForEntity($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).postForObject($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).postForEntity($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).postForLocation($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).put($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).delete($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).exchange($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).execute($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).headForHeaders($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).optionsForAllow($UNTRUSTED, ...)
+              - pattern: (org.springframework.web.client.RestTemplate $T).patchForObject($UNTRUSTED, ...)
+          - focus-metavariable: $UNTRUSTED
+      # URI.create(tainted) and new URL(tainted) used as fetch targets
+      - patterns:
+          - pattern: java.net.URI.create($UNTRUSTED)
+          - focus-metavariable: $UNTRUSTED
+      - patterns:
+          - pattern: new java.net.URL($UNTRUSTED)
+          - focus-metavariable: $UNTRUSTED

@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"isAvailable","paramTypes":[],"doc":" Check if 2FA is available.\n\n @return true if 2FA is enabled and configured, false otherwise.\n"}],"constructors":[]}

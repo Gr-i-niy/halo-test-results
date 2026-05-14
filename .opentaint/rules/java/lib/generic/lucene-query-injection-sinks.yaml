@@ -1,0 +1,34 @@
+rules:
+  - id: lucene-query-injection-sinks
+    options:
+      lib: true
+    severity: NOTE
+    message: Unescaped data parsed by a Lucene query parser
+    metadata:
+      short-description: Lucene query-parser sinks
+      full-description: |-
+        Sinks that interpret a query string with Apache Lucene's query parsers.
+        Reserved characters in the parser grammar (`+ - && || ! ( ) { } [ ] ^
+        " ~ * ? : \ /`) change query semantics and may also cause query
+        parser exceptions, unexpected wildcard expansion, or regex-based DoS
+        when the input is attacker-controlled.
+
+        Covered parsers:
+          - org.apache.lucene.queryparser.classic.QueryParser#parse(String)
+          - org.apache.lucene.queryparser.flexible.standard.StandardQueryParser#parse(...)
+          - org.apache.lucene.queryparser.simple.SimpleQueryParser#parse(String)
+
+        The recommended sanitizer is
+        `org.apache.lucene.queryparser.classic.QueryParser.escape(String)`.
+    languages:
+      - java
+    mode: taint
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: (org.apache.lucene.queryparser.classic.QueryParser $QP).parse($UNTRUSTED)
+              - pattern: (org.apache.lucene.queryparser.flexible.standard.StandardQueryParser $SQP).parse($UNTRUSTED, ...)
+              - pattern: (org.apache.lucene.queryparser.simple.SimpleQueryParser $SP).parse($UNTRUSTED)
+          - focus-metavariable: $UNTRUSTED
+    pattern-sanitizers:
+      - pattern: org.apache.lucene.queryparser.classic.QueryParser.escape(...)

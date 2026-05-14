@@ -1,0 +1,1 @@
+{"doc":" Request parameter object for {@link Comment}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"toComment","paramTypes":[],"doc":" Converts {@link CommentRequest} to {@link Comment}.\n\n @return a comment\n"}],"constructors":[]}

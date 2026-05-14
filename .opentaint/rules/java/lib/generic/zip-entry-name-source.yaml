@@ -1,0 +1,22 @@
+rules:
+  - id: zip-entry-name-source
+    options:
+      lib: true
+    severity: NOTE
+    message: Untrusted file name from zip/archive entry
+    metadata:
+      short-description: Untrusted entry name from a ZipEntry / ArchiveEntry
+      full-description: |-
+        File names returned by `java.util.zip.ZipEntry#getName()` and
+        `org.apache.commons.compress.archivers.ArchiveEntry#getName()` are
+        attacker-controlled: an entry inside a crafted archive can contain
+        `../` segments or absolute paths, which leads to Zip Slip when the
+        name is resolved against a target directory and then written.
+    languages:
+      - java
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $UNTRUSTED = (java.util.zip.ZipEntry $ENTRY).getName();
+          - pattern: |
+              $UNTRUSTED = (org.apache.commons.compress.archivers.ArchiveEntry $ENTRY).getName();

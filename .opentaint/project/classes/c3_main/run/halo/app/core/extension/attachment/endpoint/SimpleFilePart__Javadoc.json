@@ -1,0 +1,1 @@
+{"doc":" SimpleFilePart is an adapter of simple data for uploading.\n\n @param filename is name of the attachment file.\n @param content is binary data of the attachment file.\n @param mediaType is media type of the attachment file.\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

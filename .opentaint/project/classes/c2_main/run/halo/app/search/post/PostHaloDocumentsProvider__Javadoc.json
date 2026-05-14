@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"convert","paramTypes":["run.halo.app.core.extension.content.Post","run.halo.app.content.ContentWrapper"],"doc":" Converts post to HaloDocument.\n\n @param post post detail\n @param content post content\n @return halo document\n"}],"constructors":[]}

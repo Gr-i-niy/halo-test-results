@@ -1,0 +1,1 @@
+{"doc":" Factory for creating index attributes.\n\n @deprecated Use {@link SingleValueIndexSpec} and {@link MultiValueIndexSpec} instead.\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

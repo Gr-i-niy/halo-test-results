@@ -1,0 +1,28 @@
+sourceRoot: sources
+javaToolchain: toolchain/openjdk
+modules:
+- moduleSourceRoot: sources
+  moduleClasses:
+  - classes/c0_main
+dependencies:
+- dependencies/commons-io-2.15.1.jar
+- dependencies/reactor-core-3.6.0.jar
+- dependencies/lucene-core-9.8.0.jar
+- dependencies/lucene-queryparser-9.8.0.jar
+- dependencies/spring-web-6.1.0.jar
+- dependencies/spring-webflux-6.1.0.jar
+- dependencies/thymeleaf-3.1.2.RELEASE.jar
+- dependencies/snakeyaml-2.3.jar
+- dependencies/micrometer-commons-1.12.0.jar
+- dependencies/micrometer-observation-1.12.0.jar
+- dependencies/ognl-3.3.4.jar
+- dependencies/lucene-queries-9.8.0.jar
+- dependencies/lucene-sandbox-9.8.0.jar
+- dependencies/attoparser-2.0.7.RELEASE.jar
+- dependencies/javassist-3.29.0-GA.jar
+- dependencies/reactive-streams-1.0.4.jar
+- dependencies/slf4j-api-2.0.7.jar
+- dependencies/spring-beans-6.1.0.jar
+- dependencies/spring-core-6.1.0.jar
+- dependencies/spring-jcl-6.1.0.jar
+- dependencies/unbescape-1.1.6.RELEASE.jar

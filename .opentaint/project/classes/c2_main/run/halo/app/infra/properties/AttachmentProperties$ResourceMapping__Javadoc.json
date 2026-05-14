@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"pathPattern","doc":" Like: {@code /upload/**}.\n"},{"name":"locations","doc":" The location is a relative path to attachments folder in working directory.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

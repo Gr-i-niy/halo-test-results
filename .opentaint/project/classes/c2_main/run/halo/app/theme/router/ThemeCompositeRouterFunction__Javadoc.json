@@ -1,0 +1,1 @@
+{"doc":" <p>The combination router of theme templates is used to render theme templates, but does not\n include <code>page.html</code> templates which is processed separately.</p>\n\n @author guqing\n @see SinglePageRoute\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

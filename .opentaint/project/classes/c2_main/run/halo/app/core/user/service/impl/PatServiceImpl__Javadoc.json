@@ -1,0 +1,1 @@
+{"doc":" Service for managing personal access tokens (PATs).\n\n @author johnniang\n","fields":[],"enumConstants":[],"methods":[{"name":"setClock","paramTypes":["java.time.Clock"],"doc":" Set clock for testing.\n\n @param clock the clock to set\n"}],"constructors":[]}

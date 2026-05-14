@@ -1,0 +1,51 @@
+rules:
+  - id: halo-open-redirect
+    severity: WARNING
+    message: >-
+      Halo application redirects to a destination URL derived from user-supplied
+      input that is not validated against an allowlist. This may direct users to
+      attacker-controlled locations (CWE-601).
+    metadata:
+      cwe:
+        - CWE-601
+      short-description: Open redirect in Halo (Spring WebFlux + Spring Security)
+      full-description: |-
+        Halo is built on Spring WebFlux. Several flows accept a redirect target
+        (e.g. saved-request URL cache, `HaloRedirectAuthenticationSuccessHandler`,
+        preauth flows). If untrusted input reaches a WebFlux redirect sink without
+        allowlist validation, the application becomes an open redirect.
+
+        Sources (untrusted data):
+        - `ServerRequest` accessors in WebFlux handlers (query params, path vars,
+          headers, body, cookies, multipart, form data)
+        - Spring controller `@RequestParam`, `@PathVariable`, `@RequestHeader`, body
+        - Servlet `HttpServletRequest.getParameter(...)`, headers, cookies
+
+        Sinks (combined into a single library rule):
+        - WebFlux: `ServerResponse.temporaryRedirect/permanentRedirect/seeOther(URI)`,
+          `HttpHeaders.setLocation/add/set("Location", ...)`
+        - Spring MVC: `RedirectView`, `ModelAndView("redirect:...")`, `"redirect:" + url`
+        - Servlet: `HttpServletResponse.sendRedirect`, `addHeader("Location", ...)`
+
+        Mitigation: validate redirect targets against a strict allowlist of paths
+        or hosts before constructing the redirect.
+      references:
+        - https://cwe.mitre.org/data/definitions/601.html
+        - https://find-sec-bugs.github.io/bugs.htm#UNVALIDATED_REDIRECT
+    languages:
+      - java
+    mode: join
+    join:
+      refs:
+        - rule: java/lib/spring/webflux-untrusted-data-source.yaml#spring-webflux-untrusted-data-source
+          as: webflux-source
+        - rule: java/lib/spring/untrusted-data-source.yaml#spring-untrusted-data-source
+          as: spring-source
+        - rule: java/lib/generic/servlet-untrusted-data-source.yaml#java-servlet-untrusted-data-source
+          as: servlet-source
+        - rule: java/lib/spring/webflux-unvalidated-redirect-sinks.yaml#halo-unvalidated-redirect-sinks
+          as: sink
+      on:
+        - 'webflux-source.$UNTRUSTED -> sink.$URL'
+        - 'spring-source.$UNTRUSTED -> sink.$URL'
+        - 'servlet-source.$UNTRUSTED -> sink.$URL'

@@ -1,0 +1,1 @@
+{"doc":" Label condition interface for label-based queries.\n\n @author johnniang\n @since 2.22.0\n","fields":[],"enumConstants":[],"methods":[{"name":"labelKey","paramTypes":[],"doc":" Get the label key.\n\n @return the label key\n"}],"constructors":[]}

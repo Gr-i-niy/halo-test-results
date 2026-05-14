@@ -1,0 +1,42 @@
+rules:
+  - id: halo-path-traversal
+    severity: ERROR
+    message: >-
+      Potential path traversal: an untrusted value from a Spring WebFlux
+      ServerRequest, Spring MVC handler, or path-like Spring source flows
+      into a filesystem API. An attacker may control the resolved path
+      (e.g. via "../" segments) and read or overwrite arbitrary files.
+      Validate file names (allowlist), normalize the resolved Path, and
+      enforce that it stays within the intended base directory.
+    metadata:
+      cwe: CWE-22
+      short-description: Path traversal in Halo Spring WebFlux handlers
+      full-description: |-
+        Halo exposes filesystem-backed endpoints (backup downloads, theme/plugin
+        installation) through Spring WebFlux functional handlers. Path variables
+        and query parameters from `ServerRequest` flow into `Path#resolve` and
+        then into `Files.newInputStream` / `Files.copy` / similar APIs without
+        a base-directory containment check, enabling path traversal.
+
+        Apply containment checks: `base.resolve(name).normalize().startsWith(base)`,
+        or restrict the input with `FilenameUtils.getName(...)` so it cannot
+        contain path separators.
+      references:
+        - https://owasp.org/www-community/attacks/Path_Traversal
+    languages:
+      - java
+    mode: join
+    join:
+      refs:
+        - rule: java/lib/spring/webflux-untrusted-data-source.yaml#spring-webflux-untrusted-data-source
+          as: webflux-untrusted-data
+        - rule: java/lib/spring/untrusted-data-source.yaml#spring-untrusted-data-source
+          as: spring-untrusted-data
+        - rule: java/lib/spring/untrusted-path-source.yaml#spring-untrusted-path-source
+          as: spring-untrusted-path
+        - rule: java/lib/generic/path-traversal-sinks.yaml#java-path-traversal-sinks
+          as: sink
+      on:
+        - 'webflux-untrusted-data.$UNTRUSTED -> sink.$FILE'
+        - 'spring-untrusted-data.$UNTRUSTED -> sink.$FILE'
+        - 'spring-untrusted-path.$UNTRUSTED -> sink.$FILE'

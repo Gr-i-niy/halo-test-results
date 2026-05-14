@@ -1,0 +1,1 @@
+{"doc":" Jackson module to adapt legacy {@link JsonNode} serialization and deserialization.\n This module makes sure the plugin system using legacy Jackson can correctly\n\n @author johnniang\n @since 2.23.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

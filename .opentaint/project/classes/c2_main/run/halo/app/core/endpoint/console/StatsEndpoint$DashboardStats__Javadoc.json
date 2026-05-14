@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"emptyStats","paramTypes":[],"doc":" Creates an empty stats that populated initialize value.\n\n @return stats with initialize value.\n"}],"constructors":[]}

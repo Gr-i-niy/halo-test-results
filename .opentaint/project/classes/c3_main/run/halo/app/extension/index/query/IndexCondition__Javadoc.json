@@ -1,0 +1,1 @@
+{"doc":" Index condition interface for index-based queries.\n\n @author johnniang\n @since 2.22.0\n","fields":[],"enumConstants":[],"methods":[{"name":"indexName","paramTypes":[],"doc":" Get the index name.\n\n @return the index name\n"}],"constructors":[]}

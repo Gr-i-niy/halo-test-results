@@ -1,0 +1,1 @@
+{"doc":" <p>A {@link org.pf4j.PluginRepository} implementation that can add fixed plugin paths for\n development {@link org.pf4j.RuntimeMode#DEVELOPMENT}.</p>\n <p>change {@link #deletePluginPath(Path)} to a no-op method.</p>\n Note: This class is not thread-safe.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

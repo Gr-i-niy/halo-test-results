@@ -1,0 +1,1 @@
+{"doc":" Exception thrown when an incompatible plugin is detected.\n This usually occurs when a plugin is not compatible with the current version of Halo at runtime.\n\n @author johnniang\n @since 2.21.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

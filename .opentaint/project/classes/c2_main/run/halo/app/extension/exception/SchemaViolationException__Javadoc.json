@@ -1,0 +1,1 @@
+{"doc":" This exception is thrown when Schema is violation.\n\n @author johnniang\n","fields":[{"name":"errors","doc":" Validation errors.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.extension.User"],"doc":" Converts to {@link UserVo} from {@link User}.\n\n @param user user extension\n @return user value object.\n"}],"constructors":[]}

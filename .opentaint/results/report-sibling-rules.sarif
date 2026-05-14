@@ -1,0 +1,100 @@
+{
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "/home/grigoriy/oss_projects/halo-slopus-2/.opentaint/project/sources/"
+                }
+            },
+            "tool": {
+                "driver": {
+                    "name": "OpenTaint",
+                    "organization": "Seqra",
+                    "rules": [
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "SSRF occurs when untrusted input reaches outbound network APIs without\nstrict destination controls. In Spring WebFlux applications such as\nHalo, request data arrives via `RouterFunction` handlers (covered by\n`webflux-untrusted-data-source`) or annotation-based `@Controller`\nmethods (covered by `spring-untrusted-data-source`), and is passed to\nreactive HTTP clients.\n\nSinks include:\n- `WebClient.get().uri(<tainted>)` and other `uri(...)` variants\n- `WebClient.create(<tainted-url>)` / `WebClient.Builder.baseUrl(...)`\n- `reactor.netty.http.client.HttpClient.baseUrl(...) / .uri(...)`\n- Plus the generic SSRF sinks: `URL.openStream()`, `URL.openConnection()`,\n  `URI.create(<tainted>).toURL()...`, `new InetSocketAddress(<tainted>, ...)`,\n  `RestTemplate` request methods, `DriverManager.getConnection(<tainted>)`.\n\nMitigation: validate the URL against a strict allowlist of hosts/schemes,\nresolve the host and reject any address whose `InetAddress` is a\nloopback / link-local / site-local / any-local address.",
+                                "text": "SSRF occurs when untrusted input reaches outbound network APIs without\nstrict destination controls. In Spring WebFlux applications such as\nHalo, request data arrives via `RouterFunction` handlers (covered by\n`webflux-untrusted-data-source`) or annotation-based `@Controller`\nmethods (covered by `spring-untrusted-data-source`), and is passed to\nreactive HTTP clients.\n\nSinks include:\n- `WebClient.get().uri(<tainted>)` and other `uri(...)` variants\n- `WebClient.create(<tainted-url>)` / `WebClient.Builder.baseUrl(...)`\n- `reactor.netty.http.client.HttpClient.baseUrl(...) / .uri(...)`\n- Plus the generic SSRF sinks: `URL.openStream()`, `URL.openConnection()`,\n  `URI.create(<tainted>).toURL()...`, `new InetSocketAddress(<tainted>, ...)`,\n  `RestTemplate` request methods, `DriverManager.getConnection(<tainted>)`.\n\nMitigation: validate the URL against a strict allowlist of hosts/schemes,\nresolve the host and reject any address whose `InetAddress` is a\nloopback / link-local / site-local / any-local address."
+                            },
+                            "id": "java.security.webflux-ssrf",
+                            "name": "java.security.webflux-ssrf",
+                            "properties": {
+                                "tags": [
+                                    "CWE-918"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "SSRF via user-controlled URL in Spring WebFlux handler"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Halo and similar Spring Boot 4 WebFlux applications expose endpoints via\nfunctional `RouterFunction` handlers. Untrusted data therefore enters\nthrough `ServerRequest` (path variables, query params, body), and through\n`org.springframework.http.codec.multipart.FilePart#filename()` for uploads.\nWhen that data reaches `Path.resolve(...)`, `Files.write/copy/move/...`,\nor a `new File(...)` constructor without prior validation and base-directory\ncontainment, an attacker can write or read arbitrary files.\n\nAnnotation-based controllers using `@PathVariable` / `@RequestParam` are\nalso covered through the built-in `spring-untrusted-path-source` source.\n\nRecommended remediation:\n- Reject filenames that contain `..`, path separators, or absolute paths.\n- Use `org.apache.commons.io.FilenameUtils.getName(...)` or\n  `io.github.pixee.security.Filenames.toSimpleFileName(...)`.\n- Resolve against a fixed base directory and assert\n  `resolved.normalize().startsWith(base)`.",
+                                "text": "Halo and similar Spring Boot 4 WebFlux applications expose endpoints via\nfunctional `RouterFunction` handlers. Untrusted data therefore enters\nthrough `ServerRequest` (path variables, query params, body), and through\n`org.springframework.http.codec.multipart.FilePart#filename()` for uploads.\nWhen that data reaches `Path.resolve(...)`, `Files.write/copy/move/...`,\nor a `new File(...)` constructor without prior validation and base-directory\ncontainment, an attacker can write or read arbitrary files.\n\nAnnotation-based controllers using `@PathVariable` / `@RequestParam` are\nalso covered through the built-in `spring-untrusted-path-source` source.\n\nRecommended remediation:\n- Reject filenames that contain `..`, path separators, or absolute paths.\n- Use `org.apache.commons.io.FilenameUtils.getName(...)` or\n  `io.github.pixee.security.Filenames.toSimpleFileName(...)`.\n- Resolve against a fixed base directory and assert\n  `resolved.normalize().startsWith(base)`."
+                            },
+                            "id": "java.security.webflux-path-traversal",
+                            "name": "java.security.webflux-path-traversal",
+                            "properties": {
+                                "tags": [
+                                    "CWE-22"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Path traversal via Spring WebFlux multipart filename or path/query parameters"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Detects untrusted data from Spring WebFlux functional handlers\n(`ServerRequest.queryParam`, `pathVariable`, `bodyToMono`, headers,\ncookies, multipart, ...) flowing into the SQL string argument of\nreactive R2DBC APIs (`DatabaseClient.sql`, R2dbcEntityTemplate).",
+                                "text": "Detects untrusted data from Spring WebFlux functional handlers\n(`ServerRequest.queryParam`, `pathVariable`, `bodyToMono`, headers,\ncookies, multipart, ...) flowing into the SQL string argument of\nreactive R2DBC APIs (`DatabaseClient.sql`, R2dbcEntityTemplate)."
+                            },
+                            "id": "java.security.webflux-r2dbc-sqli",
+                            "name": "java.security.webflux-r2dbc-sqli",
+                            "properties": {
+                                "tags": [
+                                    "CWE-89"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "SQL injection in Spring WebFlux R2DBC handlers"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Open redirects occur when an application accepts an untrusted URL and\nredirects to it without sufficient validation. In Spring WebFlux\nfunctional handlers, this happens when query parameters, path\nvariables, headers or request body fields flow into reactive redirect\nAPIs such as:\n\n- `ServerResponse.temporaryRedirect(URI)`\n- `ServerResponse.permanentRedirect(URI)`\n- `ServerResponse.seeOther(URI)`\n- `ServerHttpResponse.getHeaders().setLocation(URI)`\n- `HttpHeaders.add(\"Location\", <tainted>)` / `set(\"Location\", ...)`\n\nThe `URI.create(<tainted>)` call between the source and the sink does\nnot sanitize the value — it only parses the string. Mitigation:\nvalidate the URL/host against a strict allowlist, or map a short\nopaque identifier (e.g. `home`, `profile`) to a fixed internal path.",
+                                "text": "Open redirects occur when an application accepts an untrusted URL and\nredirects to it without sufficient validation. In Spring WebFlux\nfunctional handlers, this happens when query parameters, path\nvariables, headers or request body fields flow into reactive redirect\nAPIs such as:\n\n- `ServerResponse.temporaryRedirect(URI)`\n- `ServerResponse.permanentRedirect(URI)`\n- `ServerResponse.seeOther(URI)`\n- `ServerHttpResponse.getHeaders().setLocation(URI)`\n- `HttpHeaders.add(\"Location\", <tainted>)` / `set(\"Location\", ...)`\n\nThe `URI.create(<tainted>)` call between the source and the sink does\nnot sanitize the value — it only parses the string. Mitigation:\nvalidate the URL/host against a strict allowlist, or map a short\nopaque identifier (e.g. `home`, `profile`) to a fixed internal path."
+                            },
+                            "id": "java.security.webflux-open-redirect",
+                            "name": "java.security.webflux-open-redirect",
+                            "properties": {
+                                "tags": [
+                                    "CWE-601"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Open redirect via user-controlled URL in Spring WebFlux handler"
+                            }
+                        }
+                    ],
+                    "semanticVersion": "dev-8d9acc2",
+                    "version": "analyzer/2026.05.07.5236e63"
+                }
+            },
+            "results": []
+        }
+    ]
+}

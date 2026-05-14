@@ -1,0 +1,1 @@
+{"doc":" Super admin initializer.\n\n @author guqing\n @since 2.9.0\n","fields":[],"enumConstants":[],"methods":[{"name":"initialize","paramTypes":["run.halo.app.security.SuperAdminInitializer.InitializationParam"],"doc":" Initialize super admin.\n\n @param param super admin initialization param\n"}],"constructors":[]}

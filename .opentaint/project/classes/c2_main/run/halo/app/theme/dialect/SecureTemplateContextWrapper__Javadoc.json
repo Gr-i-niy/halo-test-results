@@ -1,0 +1,1 @@
+{"doc":" Wrap the delegate template context to a secure template context according to whether it is a\n WebContext.\n\n @author guqing\n @since 2.20.4\n","fields":[],"enumConstants":[],"methods":[{"name":"wrap","paramTypes":["org.thymeleaf.context.ITemplateContext"],"doc":" Wrap the delegate template context to a secure template context.\n"}],"constructors":[]}

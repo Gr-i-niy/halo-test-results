@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"endpoint","doc":" Console endpoint in development environment to be proxied. e.g.: http://localhost:8090/\n"},{"name":"enabled","doc":" Indicates if the proxy behaviour is enabled. Default is false\n"}],"enumConstants":[],"methods":[],"constructors":[]}

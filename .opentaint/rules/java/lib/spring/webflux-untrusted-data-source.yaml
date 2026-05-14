@@ -1,0 +1,95 @@
+rules:
+  - id: spring-webflux-untrusted-data-source
+    options:
+      lib: true
+    severity: NOTE
+    message: Untrusted data flows from Spring WebFlux ServerRequest
+    metadata:
+      short-description: Untrusted data source in Spring WebFlux ServerRequest handlers
+      full-description: |-
+        This is a source rule for untrusted input in Spring WebFlux functional-style
+        handlers (`RouterFunction<ServerResponse>` + `HandlerFunction`). It marks values
+        derived from `org.springframework.web.reactive.function.server.ServerRequest`
+        as tainted when they can be controlled by an external caller.
+
+        Typical source locations matched by this rule include:
+        - Path variables: `request.pathVariable(String)`, `request.pathVariables()`
+        - Query parameters: `request.queryParam(String)`, `request.queryParams()`
+        - Headers: `request.headers().firstHeader(...)`, `request.headers().header(...)`
+        - Body: `request.bodyToMono(Class)`, `request.bodyToFlux(Class)`,
+                `request.body(BodyExtractor)`
+        - Multipart / form data: `request.multipartData()`, `request.formData()`
+        - Cookies: `request.cookies()`
+
+        Example source usage (tainted):
+
+        ```java
+        import org.springframework.web.reactive.function.server.ServerRequest;
+        import org.springframework.web.reactive.function.server.ServerResponse;
+        import reactor.core.publisher.Mono;
+
+        public class MyHandler {
+            public Mono<ServerResponse> handle(ServerRequest request) {
+                String name = request.pathVariable("name");           // tainted
+                String q = request.queryParam("q").orElse("");        // tainted
+                return doSearch(name, q);
+            }
+        }
+        ```
+
+        Recommended handling at the boundary:
+        - Treat every value retrieved from `ServerRequest` as untrusted.
+        - Validate (allowlist, length, format) before use in any security-sensitive sink.
+        - Map external input to typed domain models close to the handler boundary.
+    languages:
+      - java
+    patterns:
+      - pattern-either:
+          # ---- Typed-receiver patterns (work in named handler methods) ----
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).pathVariable(...);
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).pathVariables();
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).queryParam(...);
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).queryParams();
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).bodyToMono(...);
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).bodyToFlux(...);
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).body(...);
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).multipartData();
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).formData();
+          - pattern: |
+              $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest $REQ).cookies();
+          - patterns:
+              - pattern: |
+                  $UNTRUSTED = (org.springframework.web.reactive.function.server.ServerRequest$Headers $H).$ACCESSOR(...);
+          - patterns:
+              - pattern: |
+                  $H = (org.springframework.web.reactive.function.server.ServerRequest $REQ).headers();
+                  ...
+                  $UNTRUSTED = $H.$ACCESSOR(...);
+          # ---- Untyped-receiver fallbacks (match inside inline `request -> ...` RouterFunction lambdas
+          # where the lambda parameter's type is erased to Object/HandlerFunction-arg). The method names
+          # below are effectively unique to org.springframework.web.reactive.function.server.ServerRequest. ----
+          - pattern: |
+              $UNTRUSTED = $REQ.pathVariable(...);
+          - pattern: |
+              $UNTRUSTED = $REQ.pathVariables();
+          - pattern: |
+              $UNTRUSTED = $REQ.queryParam(...);
+          - pattern: |
+              $UNTRUSTED = $REQ.queryParams();
+          - pattern: |
+              $UNTRUSTED = $REQ.bodyToMono(...);
+          - pattern: |
+              $UNTRUSTED = $REQ.bodyToFlux(...);
+          - pattern: |
+              $UNTRUSTED = $REQ.multipartData();
+          - pattern: |
+              $UNTRUSTED = $REQ.formData();

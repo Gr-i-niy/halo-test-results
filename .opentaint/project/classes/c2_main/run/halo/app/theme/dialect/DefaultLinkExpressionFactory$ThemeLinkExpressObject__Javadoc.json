@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[],"constructors":[{"name":"<init>","paramTypes":["org.thymeleaf.context.IExpressionContext"],"doc":" Construct an expression object that provides a set of methods to handle link in\n Javascript or HTML through {@link IExpressionContext}.\n\n @param context expression context\n"}]}

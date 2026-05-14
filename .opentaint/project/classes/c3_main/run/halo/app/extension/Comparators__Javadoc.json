@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"nullsComparator","paramTypes":["boolean"],"doc":" Get a nulls comparator.\n\n @param isAscending is ascending\n @return if ascending, return nulls high, else return nulls low\n"}],"constructors":[]}

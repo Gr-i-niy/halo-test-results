@@ -1,0 +1,1 @@
+{"doc":" Implementation of {@link ThumbnailService}.\n\n <p>\n Caches thumbnail links in memory for better performance.\n\n @author johnniang\n @since 2.22.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

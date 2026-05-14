@@ -1,0 +1,1 @@
+{"doc":" The event that delegates to another shared event published by a plugin.\n\n @author johnniang\n @since 2.17\n","fields":[{"name":"delegate","doc":" The delegate event.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":" A custom resource for Plugin.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"statusNonNull","paramTypes":[],"doc":" Gets plugin status.\n\n @return empty object if status is null.\n"}],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":" Reset token data.\n\n @param tokenHash The token hash\n @param username The username\n @param expiresAt The expires at\n @author johnniang\n @since 2.20.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

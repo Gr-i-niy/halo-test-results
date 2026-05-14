@@ -1,0 +1,1 @@
+{"doc":" Reconciler for {@link Category}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"refreshHiddenState","paramTypes":["run.halo.app.core.extension.content.Category","boolean"],"doc":" TODO move this logic to before-create/update hook in the future see {@code gh-4343}.\n"}],"constructors":[]}

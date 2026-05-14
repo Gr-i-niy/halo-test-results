@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"onVoted","paramTypes":["run.halo.app.event.post.VotedEvent"],"doc":" Add up/down vote event to queue.\n"}],"constructors":[]}

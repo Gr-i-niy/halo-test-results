@@ -1,0 +1,1 @@
+{"doc":" Reconciler for theme.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"setRetryTemplate","paramTypes":["org.springframework.core.retry.RetryTemplate"],"doc":" Set retry template. Only for testing purpose.\n\n @param retryTemplate the retry template\n"}],"constructors":[]}

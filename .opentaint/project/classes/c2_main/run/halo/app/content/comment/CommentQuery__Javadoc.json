@@ -1,0 +1,1 @@
+{"doc":" Query criteria for comment list.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"toListOptions","paramTypes":[],"doc":" Convert to list options.\n"}],"constructors":[]}

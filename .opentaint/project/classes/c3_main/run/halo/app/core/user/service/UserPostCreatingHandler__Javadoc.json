@@ -1,0 +1,1 @@
+{"doc":" User post-creating handler.\n\n @author johnniang\n @since 2.20.8\n","fields":[],"enumConstants":[],"methods":[{"name":"postCreating","paramTypes":["run.halo.app.core.extension.User"],"doc":" Do something after creating user.\n\n @param user create user.\n @return {@code Mono.empty()} if handling successfully.\n"}],"constructors":[]}

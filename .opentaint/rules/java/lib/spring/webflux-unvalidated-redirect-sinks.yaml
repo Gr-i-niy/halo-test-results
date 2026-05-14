@@ -1,0 +1,74 @@
+rules:
+  - id: halo-unvalidated-redirect-sinks
+    options:
+      lib: true
+    severity: NOTE
+    message: Potential redirect to an untrusted URL (WebFlux / Spring MVC / Servlet)
+    metadata:
+      short-description: Combined redirect sinks for Halo (WebFlux + Spring MVC + Servlet)
+      full-description: |-
+        Sinks for open-redirect detection in Halo's Spring WebFlux application,
+        plus the Spring MVC and Servlet redirect sinks (preauth flows can sit on
+        any of those layers).
+
+        WebFlux:
+        - `ServerResponse.temporaryRedirect(URI)` (302/307)
+        - `ServerResponse.permanentRedirect(URI)` (301/308)
+        - `ServerResponse.seeOther(URI)` (303)
+        - `ServerHttpResponse.getHeaders().setLocation(URI)`
+        - `HttpHeaders.add/set("Location", value)` on response headers
+
+        Spring MVC:
+        - `new RedirectView(url)`
+        - `new ModelAndView("redirect:" + url)`
+        - `"redirect:" + url` returned from `@*Mapping` controller methods
+
+        Servlet:
+        - `HttpServletResponse.sendRedirect(url)`
+        - `HttpServletResponse.addHeader("Location", url)`
+    languages:
+      - java
+    mode: taint
+    pattern-sinks:
+      # WebFlux ServerResponse builders
+      - pattern: org.springframework.web.reactive.function.server.ServerResponse.temporaryRedirect($URL)
+      - pattern: org.springframework.web.reactive.function.server.ServerResponse.permanentRedirect($URL)
+      - pattern: org.springframework.web.reactive.function.server.ServerResponse.seeOther($URL)
+      # Location header via HttpHeaders
+      - pattern: (org.springframework.http.HttpHeaders $H).setLocation($URL)
+      - patterns:
+          - pattern: (org.springframework.http.HttpHeaders $H).add("Location", $URL)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: (org.springframework.http.HttpHeaders $H).set("Location", $URL)
+          - focus-metavariable: $URL
+      # Spring MVC RedirectView / ModelAndView
+      - pattern: new org.springframework.web.servlet.view.RedirectView($URL)
+      - pattern: new org.springframework.web.servlet.ModelAndView("redirect:" + $URL)
+      # Spring MVC "redirect:" + url returned from controller methods
+      - patterns:
+          - pattern: |
+              @$ANNOTATION(...)
+              $RETURNTYPE $METHOD(...) {
+                ...
+                return "$REDIRECT" + $URL;
+                ...
+              }
+          - metavariable-regex:
+              metavariable: $REDIRECT
+              regex: "redirect:.*"
+          - metavariable-pattern:
+              metavariable: $ANNOTATION
+              patterns:
+                - pattern-either:
+                    - pattern: RequestMapping
+                    - pattern: DeleteMapping
+                    - pattern: GetMapping
+                    - pattern: PatchMapping
+                    - pattern: PostMapping
+                    - pattern: PutMapping
+      # Servlet
+      - pattern: (javax.servlet.http.HttpServletResponse $RES).sendRedirect($URL)
+      - pattern: (javax.servlet.http.HttpServletResponse $RES).addHeader("Location", $URL)
+      - pattern: (jakarta.servlet.http.HttpServletResponse $RES).sendRedirect($URL)
+      - pattern: (jakarta.servlet.http.HttpServletResponse $RES).addHeader("Location", $URL)

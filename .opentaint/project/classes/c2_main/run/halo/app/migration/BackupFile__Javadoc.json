@@ -1,0 +1,1 @@
+{"doc":" Backup file.\n\n @author johnniang\n","fields":[{"name":"filename","doc":" Filename of backup file.\n"},{"name":"size","doc":" Size of backup file.\n"},{"name":"lastModifiedTime","doc":" Last modified time of backup file.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

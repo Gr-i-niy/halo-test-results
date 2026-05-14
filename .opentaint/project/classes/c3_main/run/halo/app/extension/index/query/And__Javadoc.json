@@ -1,0 +1,1 @@
+{"doc":" This condition is only for backward compatibility.\n\n @param left left condition\n @param right right condition\n @deprecated Use {@link Condition#and(Condition)} instead.\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

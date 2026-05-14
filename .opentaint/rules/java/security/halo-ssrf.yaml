@@ -1,0 +1,35 @@
+rules:
+  - id: halo-ssrf
+    severity: ERROR
+    message: >-
+      Potential SSRF in Halo: untrusted data (Spring MVC/WebFlux/servlet input)
+      flows to an outbound network operation (WebClient, RestTemplate, URL.openConnection,
+      URI/URL constructors used as fetch targets, etc.) without strict destination controls.
+    metadata:
+      cwe: CWE-918
+      short-description: Potential server-side request forgery (SSRF) in Halo
+      full-description: |-
+        Halo accepts URLs from clients (e.g. `UploadFromUrlRequest.url`) and fetches them
+        through Spring `WebClient` / `RestTemplate` / `java.net.URL.openConnection`. If the
+        URL is not validated against an allow-list, an attacker may force the server to issue
+        requests to internal hosts (cloud metadata services, internal admin endpoints, etc.).
+      references:
+        - https://owasp.org/www-community/attacks/Server_Side_Request_Forgery
+        - https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+    languages:
+      - java
+    mode: join
+    join:
+      refs:
+        - rule: java/lib/spring/webflux-untrusted-data-source.yaml#spring-webflux-untrusted-data-source
+          as: webflux-untrusted-data
+        - rule: java/lib/spring/untrusted-data-source.yaml#spring-untrusted-data-source
+          as: spring-untrusted-data
+        - rule: java/lib/generic/servlet-untrusted-data-source.yaml#java-servlet-untrusted-data-source
+          as: servlet-untrusted-data
+        - rule: java/lib/spring/halo-ssrf-sinks.yaml#halo-ssrf-spring-sinks
+          as: sink
+      on:
+        - 'webflux-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'
+        - 'spring-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'
+        - 'servlet-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'

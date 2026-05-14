@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"setBufferSize","paramTypes":["int"],"doc":" Only for testing.\n\n @param bufferSize new buffer size for rebuilding indices\n"}],"constructors":[]}

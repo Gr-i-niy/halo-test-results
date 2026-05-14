@@ -1,0 +1,1 @@
+{"doc":" Update {@link TagStatus#postCount} when post related to tag is updated.\n\n @author guqing\n @since 2.13.0\n","fields":[],"enumConstants":[],"methods":[{"name":"onPostUpdated","paramTypes":["run.halo.app.event.post.PostEvent"],"doc":" Listen to post event to calculate post related to tag for updating.\n"}],"constructors":[]}

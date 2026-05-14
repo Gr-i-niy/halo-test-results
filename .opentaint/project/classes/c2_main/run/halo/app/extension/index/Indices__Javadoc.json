@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"getIndex","paramTypes":["java.lang.String"],"doc":" Get index by name.\n\n @param indexName index name\n @param <K> the key type\n @return the index\n @throws IllegalArgumentException if the index with the given name does not exist\n"}],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":" A {@link Query} is used to build queries for searching indexed objects.\n\n <p>\n Keep this interface is only for backward compatibility.\n\n @author guqing\n @since 2.12.0\n @deprecated Use {@link Condition} instead.\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

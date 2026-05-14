@@ -1,0 +1,1 @@
+{"doc":" <p>Default implementation of {@link SubscriberEmailResolver}.</p>\n <p>If the subscriber is an anonymous subscriber, the email will be extracted from the\n subscriber name.</p>\n <p>An anonymous subscriber's name is in the format of {@code anonymous#email}.</p>\n\n @author guqing\n @since 2.10.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

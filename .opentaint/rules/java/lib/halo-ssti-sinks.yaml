@@ -1,0 +1,25 @@
+rules:
+  - id: halo-ssti-sinks
+    options:
+      lib: true
+    severity: NOTE
+    message: Unvalidated user data flows into Halo template engine (template name)
+    metadata:
+      short-description: Halo SSTI sinks (Thymeleaf ITemplateEngine / WebFlux ServerResponse.render)
+    languages:
+      - java
+    mode: taint
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              # Thymeleaf ITemplateEngine.process(name, ctx) / processThrottled(name, ctx)
+              - patterns:
+                  - pattern: (org.thymeleaf.ITemplateEngine $ENGINE).$PROCESS($UNTRUSTED, ...)
+                  - metavariable-pattern:
+                      metavariable: $PROCESS
+                      pattern-either:
+                        - pattern: process
+                        - pattern: processThrottled
+              # Spring WebFlux ServerResponse.BodyBuilder.render(name, ...)
+              - pattern: (org.springframework.web.reactive.function.server.ServerResponse$BodyBuilder $B).render($UNTRUSTED, ...)
+          - focus-metavariable: $UNTRUSTED

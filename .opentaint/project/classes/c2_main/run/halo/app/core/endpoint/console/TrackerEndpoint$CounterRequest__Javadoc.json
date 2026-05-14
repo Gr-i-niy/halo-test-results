@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[],"constructors":[{"name":"<init>","paramTypes":["java.lang.String","java.lang.String","java.lang.String","java.lang.String","java.lang.String","java.lang.String","java.lang.String"],"doc":" Construct counter request.\n group and session uid can be empty.\n"}]}

@@ -1,0 +1,20 @@
+rules:
+  - id: webflux-command-injection-test
+    severity: ERROR
+    message: >-
+      Potential OS command injection: command line depends on a Spring WebFlux
+      ServerRequest-derived value
+    metadata:
+      cwe: CWE-78
+      short-description: Command injection from Spring WebFlux ServerRequest
+    languages:
+      - java
+    mode: join
+    join:
+      refs:
+        - rule: java/lib/spring/webflux-untrusted-data-source.yaml#spring-webflux-untrusted-data-source
+          as: webflux-untrusted-data
+        - rule: java/lib/generic/command-injection-sinks.yaml#command-injection-sinks
+          as: sink
+      on:
+        - 'webflux-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'

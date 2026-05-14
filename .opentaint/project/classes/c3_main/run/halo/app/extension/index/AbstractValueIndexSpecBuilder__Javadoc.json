@@ -1,0 +1,1 @@
+{"doc":" Abstract base implementation of {@link IndexSpecBuilder} for value indexes.\n\n @param <E> the type of extension\n @param <K> the type of key\n @param <B> the type of builder\n @author johnniang\n @since 2.22.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

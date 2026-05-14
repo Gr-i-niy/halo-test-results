@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"size","doc":" Size of backup file. Data unit: byte\n"},{"name":"filename","doc":" Name of backup file.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

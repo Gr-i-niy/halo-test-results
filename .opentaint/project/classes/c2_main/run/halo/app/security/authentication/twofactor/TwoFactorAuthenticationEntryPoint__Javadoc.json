@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"redirectStrategy","doc":" Because we don't want to cache the request before redirecting to the 2FA page,\n ServerRedirectStrategy is used to redirect the request.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":" Plugin bundle resources utils.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"getJsBundleResource","paramTypes":["org.pf4j.PluginManager","java.lang.String","java.lang.String"],"doc":" Gets js bundle resource by plugin name in console location.\n\n @return js bundle resource if exists, otherwise null\n"}],"constructors":[]}

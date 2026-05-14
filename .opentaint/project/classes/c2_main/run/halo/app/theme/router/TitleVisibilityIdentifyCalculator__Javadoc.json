@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"calculateTitle","paramTypes":["java.lang.String","run.halo.app.core.extension.content.Post.VisibleEnum","java.util.Locale"],"doc":" Calculate title with visibility identification.\n\n @param title title must not be null\n @param visibleEnum visibility enum\n"}],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["org.springframework.util.MultiValueMap"],"doc":" Convert multipart data into PostAttachmentRequest.\n\n @param multipartData is multipart data from request.\n @return post attachment request data.\n"}],"constructors":[]}

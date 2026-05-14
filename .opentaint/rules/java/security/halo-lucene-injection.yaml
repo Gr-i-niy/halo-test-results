@@ -1,0 +1,42 @@
+rules:
+  - id: halo-lucene-injection
+    severity: WARNING
+    message: >-
+      Untrusted data flows into an Apache Lucene query parser without escaping.
+      Unescaped user input can cause query parser exceptions, unexpected
+      wildcard expansion, or regular-expression denial of service. Pass the
+      input through `org.apache.lucene.queryparser.classic.QueryParser.escape`
+      before parsing.
+    metadata:
+      cwe: CWE-74
+      short-description: Lucene query injection via unsanitized user input
+      category: data-query-injection
+      full-description: |-
+        Apache Lucene's query parsers interpret reserved characters
+        (`+ - && || ! ( ) { } [ ] ^ " ~ * ? : \ /`) as query syntax. When
+        attacker-controlled input is concatenated into a query string and
+        handed to `QueryParser.parse(String)`,
+        `StandardQueryParser.parse(...)`, or `SimpleQueryParser.parse(...)`
+        without escaping, the attacker can:
+
+        - Trigger query parser exceptions (denial of service / error oracle).
+        - Inject wildcards (`*`, `?`) to broaden the search beyond intent.
+        - Build catastrophic regex / fuzzy queries that exhaust CPU/memory.
+
+        The recommended sanitizer is
+        `org.apache.lucene.queryparser.classic.QueryParser.escape(String)`,
+        which backslash-escapes every reserved character.
+    languages:
+      - java
+    mode: join
+    join:
+      refs:
+        - rule: java/lib/spring/webflux-untrusted-data-source.yaml#spring-webflux-untrusted-data-source
+          as: webflux-source
+        - rule: java/lib/spring/untrusted-data-source.yaml#spring-untrusted-data-source
+          as: spring-source
+        - rule: java/lib/generic/lucene-query-injection-sinks.yaml#lucene-query-injection-sinks
+          as: sink
+      on:
+        - 'webflux-source.$UNTRUSTED -> sink.$UNTRUSTED'
+        - 'spring-source.$UNTRUSTED -> sink.$UNTRUSTED'

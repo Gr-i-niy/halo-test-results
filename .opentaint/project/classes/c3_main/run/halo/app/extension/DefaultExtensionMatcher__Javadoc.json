@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"match","paramTypes":["run.halo.app.extension.Extension"],"doc":" Match the given extension with the current matcher.\n\n @param extension extension to match\n @return true if the extension matches the current matcher\n"}],"constructors":[]}

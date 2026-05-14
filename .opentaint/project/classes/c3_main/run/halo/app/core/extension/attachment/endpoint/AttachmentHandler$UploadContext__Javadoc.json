@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"group","paramTypes":[],"doc":" Gets the group info if available.\n\n @return the group info, or null if not available\n"}],"constructors":[]}

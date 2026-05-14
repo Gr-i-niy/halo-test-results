@@ -1,0 +1,1 @@
+{"doc":" A value object for {@link Theme}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.extension.Theme"],"doc":" Convert {@link Theme} to {@link ThemeVo}.\n\n @param theme theme extension\n @return theme value object\n"}],"constructors":[]}

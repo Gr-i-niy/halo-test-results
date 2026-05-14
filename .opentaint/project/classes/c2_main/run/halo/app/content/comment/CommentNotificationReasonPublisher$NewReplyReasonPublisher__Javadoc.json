@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"getCommentSubjectDisplay","paramTypes":["run.halo.app.extension.Ref"],"doc":" To be compatible with older versions, it may be empty, so use optional.\n"}],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.endpoint.console.UserEndpoint.CreateUserRequest"],"doc":" <p>Creates a new user from {@link CreateUserRequest}.</p>\n Note: this method will not set password.\n\n @param userRequest user request\n @return user from request\n"}],"constructors":[]}

@@ -1,0 +1,193 @@
+# Halo (Spring WebFlux) custom passThrough propagators.
+# Targets methods on real source->sink paths that are currently missing
+# in OpenTaint built-in models (per external-methods-without-rules.yaml).
+
+passThrough:
+
+  # ---------------------------------------------------------------
+  # 1. WebClient fluent URI setter — CRITICAL for SSRF chains
+  #    The URI builder methods on UriSpec must propagate the URI/string
+  #    argument into the returned RequestHeadersSpec, otherwise taint
+  #    dies before .retrieve()/.exchange() can be reached.
+  #    overrides: true (default) covers RequestHeadersUriSpec /
+  #    RequestBodyUriSpec subtypes.
+  # ---------------------------------------------------------------
+
+  # uri(URI)
+  - function: org.springframework.web.reactive.function.client.WebClient$UriSpec#uri
+    signature:
+      params:
+      - index: 0
+        type: java.net.URI
+    copy:
+    - from: arg(0)
+      to: result
+    - from: this
+      to: result
+
+  # uri(String, Object[]) — uri template + varargs
+  - function: org.springframework.web.reactive.function.client.WebClient$UriSpec#uri
+    signature:
+      params:
+      - index: 0
+        type: java.lang.String
+      - index: 1
+        type: java.lang.Object[]
+    copy:
+    - from: arg(0)
+      to: result
+    - from: arg(1)
+      to: result
+    - from: this
+      to: result
+
+  # uri(String, Map<String,?>) — uri template + variables map
+  - function: org.springframework.web.reactive.function.client.WebClient$UriSpec#uri
+    signature:
+      params:
+      - index: 0
+        type: java.lang.String
+      - index: 1
+        type: java.util.Map
+    copy:
+    - from: arg(0)
+      to: result
+    - from: arg(1)
+      to: result
+    - from: this
+      to: result
+
+  # uri(Function<UriBuilder,URI>) — function form. Lambda is not invoked
+  # by YAML; conservative this->result fallback only.
+  - function: org.springframework.web.reactive.function.client.WebClient$UriSpec#uri
+    signature:
+      params:
+      - index: 0
+        type: java.util.function.Function
+    copy:
+    - from: this
+      to: result
+
+  # ---------------------------------------------------------------
+  # 2. Mono.zip — propagate both publishers' taint into the result tuple.
+  # ---------------------------------------------------------------
+  - function: reactor.core.publisher.Mono#zip
+    signature:
+      params:
+      - index: 0
+        type: reactor.core.publisher.Mono
+      - index: 1
+        type: reactor.core.publisher.Mono
+    copy:
+    - from: arg(0)
+      to: result
+    - from: arg(1)
+      to: result
+
+  - function: reactor.core.publisher.Mono#zip
+    signature:
+      params:
+      - index: 0
+        type: reactor.core.publisher.Mono
+      - index: 1
+        type: reactor.core.publisher.Mono
+      - index: 2
+        type: reactor.core.publisher.Mono
+    copy:
+    - from: arg(0)
+      to: result
+    - from: arg(1)
+      to: result
+    - from: arg(2)
+      to: result
+
+  # ---------------------------------------------------------------
+  # 3. Mono.justOrEmpty — built-in covers (Optional); we add
+  #    a wildcard-signature rule for the (Object) overload so all
+  #    overloads propagate arg(0) -> result.
+  # ---------------------------------------------------------------
+  - function: reactor.core.publisher.Mono#justOrEmpty
+    signature: (*) *
+    copy:
+    - from: arg(0)
+      to: result
+
+  # ---------------------------------------------------------------
+  # 4. Mono.transformDeferred(Function) — really needs an approximation
+  #    to invoke the lambda on `this`; use a conservative this->result
+  #    propagator as a first pass (under-taints when the lambda
+  #    transforms, but at least keeps the chain alive).
+  # ---------------------------------------------------------------
+  - function: reactor.core.publisher.Mono#transformDeferred
+    copy:
+    - from: this
+      to: result
+
+  # ---------------------------------------------------------------
+  # 5. ServerResponse.BodyBuilder#body(Publisher, Class) — sink-side
+  #    helper; included for completeness (rules treating response body
+  #    as a sink benefit; otherwise harmless no-op).
+  # ---------------------------------------------------------------
+  - function: org.springframework.web.reactive.function.server.ServerResponse$BodyBuilder#body
+    signature:
+      params:
+      - index: 0
+        type: org.reactivestreams.Publisher
+      - index: 1
+        type: java.lang.Class
+    copy:
+    - from: arg(0)
+      to: result
+    - from: this
+      to: result
+
+  # ---------------------------------------------------------------
+  # 6. ServerResponse.BodyBuilder#bodyValue(Object)
+  # ---------------------------------------------------------------
+  - function: org.springframework.web.reactive.function.server.ServerResponse$BodyBuilder#bodyValue
+    signature:
+      params:
+      - index: 0
+        type: java.lang.Object
+    copy:
+    - from: arg(0)
+      to: result
+    - from: this
+      to: result
+
+  # ---------------------------------------------------------------
+  # 7. FormFieldPart#value() — multipart form value getter.
+  # ---------------------------------------------------------------
+  - function: org.springframework.http.codec.multipart.FormFieldPart#value
+    copy:
+    - from: this
+      to: result
+
+  # ---------------------------------------------------------------
+  # 8. ConversionService#convert(Object, Class) — generic converter.
+  # ---------------------------------------------------------------
+  - function: org.springframework.core.convert.ConversionService#convert
+    signature:
+      params:
+      - index: 0
+        type: java.lang.Object
+      - index: 1
+        type: java.lang.Class
+    copy:
+    - from: arg(0)
+      to: result
+
+  # ---------------------------------------------------------------
+  # 9. ReactiveCrudRepository#findById(Object).
+  #    NOTE: this over-taints — the real return is a DB row, not the
+  #    input id. We model id->result so taint flow on path-traversal
+  #    style id parameters survives. Acceptable as a first pass.
+  # ---------------------------------------------------------------
+  - function: org.springframework.data.repository.reactive.ReactiveCrudRepository#findById
+    signature:
+      params:
+      - index: 0
+        type: java.lang.Object
+    copy:
+    - from: arg(0)
+      to: result

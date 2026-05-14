@@ -1,0 +1,1 @@
+{"doc":" Default implementation of {@link IndexEngine}.\n\n @author johnniang\n @since 2.22.0\n","fields":[],"enumConstants":[],"methods":[{"name":"setIndicesManager","paramTypes":["run.halo.app.extension.index.IndicesManager"],"doc":" Set the indices manager. Only for testing purpose.\n\n @param indicesManager the indices manager\n"}],"constructors":[]}

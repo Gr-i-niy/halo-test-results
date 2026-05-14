@@ -1,0 +1,1 @@
+{"doc":" An implementation for PluginStatusProvider. The enabled plugins are read\n from {@code halo.plugin.enabled-plugins} properties in <code>application.yaml</code>\n and the disabled plugins are read from {@code halo.plugin.disabled-plugins}\n in <code>application.yaml</code>.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

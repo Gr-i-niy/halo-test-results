@@ -1,0 +1,43 @@
+{
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "/home/grigoriy/oss_projects/halo-slopus/opentaint-project/sources/"
+                }
+            },
+            "tool": {
+                "driver": {
+                    "name": "OpenTaint",
+                    "organization": "Seqra",
+                    "rules": [
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "SSRF occurs when untrusted input reaches outbound network APIs without\nstrict destination controls. In Spring WebFlux applications such as\nHalo, request data arrives via `RouterFunction` handlers (covered by\n`webflux-untrusted-data-source`) or annotation-based `@Controller`\nmethods (covered by `spring-untrusted-data-source`), and is passed to\nreactive HTTP clients.\n\nSinks include:\n- `WebClient.get().uri(<tainted>)` and other `uri(...)` variants\n- `WebClient.create(<tainted-url>)` / `WebClient.Builder.baseUrl(...)`\n- `reactor.netty.http.client.HttpClient.baseUrl(...) / .uri(...)`\n- Plus the generic SSRF sinks: `URL.openStream()`, `URL.openConnection()`,\n  `URI.create(<tainted>).toURL()...`, `new InetSocketAddress(<tainted>, ...)`,\n  `RestTemplate` request methods, `DriverManager.getConnection(<tainted>)`.\n\nMitigation: validate the URL against a strict allowlist of hosts/schemes,\nresolve the host and reject any address whose `InetAddress` is a\nloopback / link-local / site-local / any-local address.",
+                                "text": "SSRF occurs when untrusted input reaches outbound network APIs without\nstrict destination controls. In Spring WebFlux applications such as\nHalo, request data arrives via `RouterFunction` handlers (covered by\n`webflux-untrusted-data-source`) or annotation-based `@Controller`\nmethods (covered by `spring-untrusted-data-source`), and is passed to\nreactive HTTP clients.\n\nSinks include:\n- `WebClient.get().uri(<tainted>)` and other `uri(...)` variants\n- `WebClient.create(<tainted-url>)` / `WebClient.Builder.baseUrl(...)`\n- `reactor.netty.http.client.HttpClient.baseUrl(...) / .uri(...)`\n- Plus the generic SSRF sinks: `URL.openStream()`, `URL.openConnection()`,\n  `URI.create(<tainted>).toURL()...`, `new InetSocketAddress(<tainted>, ...)`,\n  `RestTemplate` request methods, `DriverManager.getConnection(<tainted>)`.\n\nMitigation: validate the URL against a strict allowlist of hosts/schemes,\nresolve the host and reject any address whose `InetAddress` is a\nloopback / link-local / site-local / any-local address."
+                            },
+                            "id": "java.security.webflux-ssrf",
+                            "name": "java.security.webflux-ssrf",
+                            "properties": {
+                                "tags": [
+                                    "CWE-918"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "SSRF via user-controlled URL in Spring WebFlux handler"
+                            }
+                        }
+                    ],
+                    "semanticVersion": "dev-8d9acc2",
+                    "version": "analyzer/2026.05.07.5236e63"
+                }
+            },
+            "results": []
+        }
+    ]
+}

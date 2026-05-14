@@ -1,0 +1,1 @@
+{"doc":" Plugin classloader template resolver to resolve template by plugin classloader.\n\n @author guqing\n @since 2.11.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[{"name":"<init>","paramTypes":["org.pf4j.PluginManager"],"doc":" Create a new plugin classloader template resolver, not cacheable.\n\n @param pluginManager plugin manager must not be null\n"}]}

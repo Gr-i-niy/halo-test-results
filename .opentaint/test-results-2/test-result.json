@@ -1,0 +1,402 @@
+{
+    "success": [
+        {
+            "className": "test.LuceneInjectionTest",
+            "methodName": "webfluxQueryParamToClassicParser",
+            "rule": {
+                "rulePath": "java/security/halo-lucene-injection.yaml",
+                "ruleId": "halo-lucene-injection"
+            }
+        },
+        {
+            "className": "test.LuceneInjectionTest",
+            "methodName": "webfluxPathVarToStandardParser",
+            "rule": {
+                "rulePath": "java/security/halo-lucene-injection.yaml",
+                "ruleId": "halo-lucene-injection"
+            }
+        },
+        {
+            "className": "test.LuceneInjectionTest",
+            "methodName": "webfluxHeaderToSimpleParser",
+            "rule": {
+                "rulePath": "java/security/halo-lucene-injection.yaml",
+                "ruleId": "halo-lucene-injection"
+            }
+        },
+        {
+            "className": "test.LuceneInjectionTest",
+            "methodName": "escapedBeforeClassicParser",
+            "rule": {
+                "rulePath": "java/security/halo-lucene-injection.yaml",
+                "ruleId": "halo-lucene-injection"
+            }
+        },
+        {
+            "className": "test.LuceneInjectionTest",
+            "methodName": "escapedBeforeStandardParser",
+            "rule": {
+                "rulePath": "java/security/halo-lucene-injection.yaml",
+                "ruleId": "halo-lucene-injection"
+            }
+        },
+        {
+            "className": "test.LuceneInjectionTest",
+            "methodName": "hardcodedQueryIsSafe",
+            "rule": {
+                "rulePath": "java/security/halo-lucene-injection.yaml",
+                "ruleId": "halo-lucene-injection"
+            }
+        },
+        {
+            "className": "test.HaloYamlDeserTest",
+            "methodName": "safeConstructorIsSafe",
+            "rule": {
+                "rulePath": "java/security/halo-yaml-deser.yaml",
+                "ruleId": "halo-yaml-deserialization"
+            }
+        },
+        {
+            "className": "test.HaloYamlDeserTest",
+            "methodName": "requestNotUsed",
+            "rule": {
+                "rulePath": "java/security/halo-yaml-deser.yaml",
+                "ruleId": "halo-yaml-deserialization"
+            }
+        },
+        {
+            "className": "test.WebFluxSourceTest",
+            "methodName": "pathVariableFlowsToExec",
+            "rule": {
+                "rulePath": "java/security/webflux-command-injection-test.yaml",
+                "ruleId": "webflux-command-injection-test"
+            }
+        },
+        {
+            "className": "test.WebFluxSourceTest",
+            "methodName": "queryParamFlowsToExec",
+            "rule": {
+                "rulePath": "java/security/webflux-command-injection-test.yaml",
+                "ruleId": "webflux-command-injection-test"
+            }
+        },
+        {
+            "className": "test.WebFluxSourceTest",
+            "methodName": "headerFlowsToExec",
+            "rule": {
+                "rulePath": "java/security/webflux-command-injection-test.yaml",
+                "ruleId": "webflux-command-injection-test"
+            }
+        },
+        {
+            "className": "test.WebFluxSourceTest",
+            "methodName": "pathVariablesMapFlowsToExec",
+            "rule": {
+                "rulePath": "java/security/webflux-command-injection-test.yaml",
+                "ruleId": "webflux-command-injection-test"
+            }
+        },
+        {
+            "className": "test.WebFluxSourceTest",
+            "methodName": "queryParamsFlowsToExec",
+            "rule": {
+                "rulePath": "java/security/webflux-command-injection-test.yaml",
+                "ruleId": "webflux-command-injection-test"
+            }
+        },
+        {
+            "className": "test.WebFluxSourceTest",
+            "methodName": "cookiesFlowsToExec",
+            "rule": {
+                "rulePath": "java/security/webflux-command-injection-test.yaml",
+                "ruleId": "webflux-command-injection-test"
+            }
+        },
+        {
+            "className": "test.WebFluxSourceTest",
+            "methodName": "hardcodedCommandIsSafe",
+            "rule": {
+                "rulePath": "java/security/webflux-command-injection-test.yaml",
+                "ruleId": "webflux-command-injection-test"
+            }
+        },
+        {
+            "className": "test.WebFluxSourceTest",
+            "methodName": "requestNotUsedForExec",
+            "rule": {
+                "rulePath": "java/security/webflux-command-injection-test.yaml",
+                "ruleId": "webflux-command-injection-test"
+            }
+        },
+        {
+            "className": "test.HaloPathTraversalTest",
+            "methodName": "pathVariableFlowsToNewInputStream",
+            "rule": {
+                "rulePath": "java/security/halo-path-traversal.yaml",
+                "ruleId": "halo-path-traversal"
+            }
+        },
+        {
+            "className": "test.HaloPathTraversalTest",
+            "methodName": "pathVariableFlowsToFilesCopy",
+            "rule": {
+                "rulePath": "java/security/halo-path-traversal.yaml",
+                "ruleId": "halo-path-traversal"
+            }
+        },
+        {
+            "className": "test.HaloPathTraversalTest",
+            "methodName": "queryParamFlowsToReadAllBytes",
+            "rule": {
+                "rulePath": "java/security/halo-path-traversal.yaml",
+                "ruleId": "halo-path-traversal"
+            }
+        },
+        {
+            "className": "test.HaloPathTraversalTest",
+            "methodName": "sanitizedWithFilenameUtilsGetName",
+            "rule": {
+                "rulePath": "java/security/halo-path-traversal.yaml",
+                "ruleId": "halo-path-traversal"
+            }
+        },
+        {
+            "className": "test.HaloPathTraversalTest",
+            "methodName": "hardcodedPathIsSafe",
+            "rule": {
+                "rulePath": "java/security/halo-path-traversal.yaml",
+                "ruleId": "halo-path-traversal"
+            }
+        },
+        {
+            "className": "test.HaloSstiTest",
+            "methodName": "queryParamFlowsToRender",
+            "rule": {
+                "rulePath": "java/security/halo-ssti.yaml",
+                "ruleId": "halo-ssti"
+            }
+        },
+        {
+            "className": "test.HaloSstiTest",
+            "methodName": "pathVariableFlowsToRender",
+            "rule": {
+                "rulePath": "java/security/halo-ssti.yaml",
+                "ruleId": "halo-ssti"
+            }
+        },
+        {
+            "className": "test.HaloSstiTest",
+            "methodName": "pathVariableFlowsToEngineProcess",
+            "rule": {
+                "rulePath": "java/security/halo-ssti.yaml",
+                "ruleId": "halo-ssti"
+            }
+        },
+        {
+            "className": "test.HaloSstiTest",
+            "methodName": "constantTemplateNameWithTaintedModelIsSafe",
+            "rule": {
+                "rulePath": "java/security/halo-ssti.yaml",
+                "ruleId": "halo-ssti"
+            }
+        },
+        {
+            "className": "test.HaloSstiTest",
+            "methodName": "constantTemplateNameToEngineProcess",
+            "rule": {
+                "rulePath": "java/security/halo-ssti.yaml",
+                "ruleId": "halo-ssti"
+            }
+        },
+        {
+            "className": "test.ZipSlipTest",
+            "methodName": "resolveThenFilesCopy",
+            "rule": {
+                "rulePath": "java/security/halo-zip-slip.yaml",
+                "ruleId": "halo-zip-slip"
+            }
+        },
+        {
+            "className": "test.ZipSlipTest",
+            "methodName": "resolveThenFilesWrite",
+            "rule": {
+                "rulePath": "java/security/halo-zip-slip.yaml",
+                "ruleId": "halo-zip-slip"
+            }
+        },
+        {
+            "className": "test.ZipSlipTest",
+            "methodName": "resolveThenNewOutputStream",
+            "rule": {
+                "rulePath": "java/security/halo-zip-slip.yaml",
+                "ruleId": "halo-zip-slip"
+            }
+        },
+        {
+            "className": "test.ZipSlipTest",
+            "methodName": "sanitizedByFilenameUtils",
+            "rule": {
+                "rulePath": "java/security/halo-zip-slip.yaml",
+                "ruleId": "halo-zip-slip"
+            }
+        },
+        {
+            "className": "test.ZipSlipTest",
+            "methodName": "noSink",
+            "rule": {
+                "rulePath": "java/security/halo-zip-slip.yaml",
+                "ruleId": "halo-zip-slip"
+            }
+        },
+        {
+            "className": "test.ZipSlipTest",
+            "methodName": "hardcodedTarget",
+            "rule": {
+                "rulePath": "java/security/halo-zip-slip.yaml",
+                "ruleId": "halo-zip-slip"
+            }
+        }
+    ],
+    "falseNegative": [
+        {
+            "className": "test.HaloYamlDeserTest",
+            "methodName": "bodyToYamlLoad",
+            "rule": {
+                "rulePath": "java/security/halo-yaml-deser.yaml",
+                "ruleId": "halo-yaml-deserialization"
+            }
+        },
+        {
+            "className": "test.HaloYamlDeserTest",
+            "methodName": "bodyToYamlLoadAs",
+            "rule": {
+                "rulePath": "java/security/halo-yaml-deser.yaml",
+                "ruleId": "halo-yaml-deserialization"
+            }
+        },
+        {
+            "className": "test.HaloYamlDeserTest",
+            "methodName": "bodyToYamlLoadAll",
+            "rule": {
+                "rulePath": "java/security/halo-yaml-deser.yaml",
+                "ruleId": "halo-yaml-deserialization"
+            }
+        },
+        {
+            "className": "test.ZipSlipTest",
+            "methodName": "resolveThenFileOutputStream",
+            "rule": {
+                "rulePath": "java/security/halo-zip-slip.yaml",
+                "ruleId": "halo-zip-slip"
+            }
+        }
+    ],
+    "falsePositive": [],
+    "skipped": [
+        {
+            "className": "test.HaloOpenRedirectTest",
+            "methodName": "queryParamFlowsToTemporaryRedirect",
+            "rule": {
+                "rulePath": "java/security/halo-open-redirect.yaml",
+                "ruleId": "halo-open-redirect"
+            }
+        },
+        {
+            "className": "test.HaloOpenRedirectTest",
+            "methodName": "queryParamFlowsToPermanentRedirect",
+            "rule": {
+                "rulePath": "java/security/halo-open-redirect.yaml",
+                "ruleId": "halo-open-redirect"
+            }
+        },
+        {
+            "className": "test.HaloOpenRedirectTest",
+            "methodName": "headerFlowsToSeeOther",
+            "rule": {
+                "rulePath": "java/security/halo-open-redirect.yaml",
+                "ruleId": "halo-open-redirect"
+            }
+        },
+        {
+            "className": "test.HaloOpenRedirectTest",
+            "methodName": "pathVariableFlowsToLocationHeader",
+            "rule": {
+                "rulePath": "java/security/halo-open-redirect.yaml",
+                "ruleId": "halo-open-redirect"
+            }
+        },
+        {
+            "className": "test.HaloOpenRedirectTest",
+            "methodName": "queryParamFlowsToLocationAdd",
+            "rule": {
+                "rulePath": "java/security/halo-open-redirect.yaml",
+                "ruleId": "halo-open-redirect"
+            }
+        },
+        {
+            "className": "test.HaloOpenRedirectTest",
+            "methodName": "allowListedRedirectIsSafe",
+            "rule": {
+                "rulePath": "java/security/halo-open-redirect.yaml",
+                "ruleId": "halo-open-redirect"
+            }
+        },
+        {
+            "className": "test.HaloOpenRedirectTest",
+            "methodName": "hardcodedRedirectIsSafe",
+            "rule": {
+                "rulePath": "java/security/halo-open-redirect.yaml",
+                "ruleId": "halo-open-redirect"
+            }
+        },
+        {
+            "className": "test.HaloSsrfTest",
+            "methodName": "webfluxBodyToWebClient",
+            "rule": {
+                "rulePath": "java/security/halo-ssrf.yaml",
+                "ruleId": "halo-ssrf"
+            }
+        },
+        {
+            "className": "test.HaloSsrfTest",
+            "methodName": "webfluxPathVariableToUrlOpenConnection",
+            "rule": {
+                "rulePath": "java/security/halo-ssrf.yaml",
+                "ruleId": "halo-ssrf"
+            }
+        },
+        {
+            "className": "test.HaloSsrfTest",
+            "methodName": "webfluxQueryParamToRestTemplate",
+            "rule": {
+                "rulePath": "java/security/halo-ssrf.yaml",
+                "ruleId": "halo-ssrf"
+            }
+        },
+        {
+            "className": "test.HaloSsrfTest",
+            "methodName": "webfluxQueryParamToUriCreate",
+            "rule": {
+                "rulePath": "java/security/halo-ssrf.yaml",
+                "ruleId": "halo-ssrf"
+            }
+        },
+        {
+            "className": "test.HaloSsrfTest",
+            "methodName": "hardcodedUriIsSafe",
+            "rule": {
+                "rulePath": "java/security/halo-ssrf.yaml",
+                "ruleId": "halo-ssrf"
+            }
+        },
+        {
+            "className": "test.HaloSsrfTest",
+            "methodName": "allowListedHostIsSafe",
+            "rule": {
+                "rulePath": "java/security/halo-ssrf.yaml",
+                "ruleId": "halo-ssrf"
+            }
+        }
+    ],
+    "disabled": []
+}

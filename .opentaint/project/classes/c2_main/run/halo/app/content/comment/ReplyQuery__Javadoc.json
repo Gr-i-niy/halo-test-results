@@ -1,0 +1,1 @@
+{"doc":" Query criteria for {@link Reply} list.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"toListOptions","paramTypes":[],"doc":" Build list options from query criteria.\n"}],"constructors":[]}

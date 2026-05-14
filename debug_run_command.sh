@@ -1,0 +1,13 @@
+opentaint-dev dev debug-run-on-entry-points '*' --project-model .opentaint/project \
+  -o .opentaint/results/report-srconly.sarif \
+  --ruleset builtin --ruleset .opentaint/rules \
+  --rule-id java/security/halo-ssrf.yaml:halo-ssrf \
+  --rule-id java/security/halo-path-traversal.yaml:halo-path-traversal \
+  --rule-id java/security/halo-zip-slip.yaml:halo-zip-slip \
+  --rule-id java/security/halo-open-redirect.yaml:halo-open-redirect \
+  --rule-id java/security/halo-ssti.yaml:halo-ssti \
+  --rule-id java/security/halo-yaml-deser.yaml:halo-yaml-deserialization \
+  --rule-id java/security/halo-lucene-injection.yaml:halo-lucene-injection \
+  --rule-id java/security/webflux-command-injection-test.yaml:webflux-command-injection-test \
+  --dataflow-approximations .opentaint/approximations \
+  --track-external-methods --max-memory 12G --timeout 30m

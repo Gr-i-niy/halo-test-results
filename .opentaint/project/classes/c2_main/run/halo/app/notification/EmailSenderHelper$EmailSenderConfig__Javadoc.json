@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"getDisplayName","paramTypes":[],"doc":" Gets email display name.\n\n @return display name if not blank, otherwise username.\n"},{"name":"getSender","paramTypes":[],"doc":" Gets email sender address.\n\n @return sender if not blank, otherwise username\n"}],"constructors":[]}

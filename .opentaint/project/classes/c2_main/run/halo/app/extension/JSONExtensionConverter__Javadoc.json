@@ -1,0 +1,1 @@
+{"doc":" JSON implementation of ExtensionConverter.\n\n @author johnniang\n","fields":[],"enumConstants":[],"methods":[{"name":"setObjectMapper","paramTypes":["com.fasterxml.jackson.databind.ObjectMapper"],"doc":" Sets ObjectMapper.\n\n @param objectMapper the object mapper, must not be null\n"}],"constructors":[]}

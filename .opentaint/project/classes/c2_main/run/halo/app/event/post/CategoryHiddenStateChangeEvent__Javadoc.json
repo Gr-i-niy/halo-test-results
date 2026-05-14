@@ -1,0 +1,1 @@
+{"doc":" When the category {@link Category.CategorySpec#isHideFromList()} state changes, this event is\n triggered.\n\n @author guqing\n @since 2.17.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

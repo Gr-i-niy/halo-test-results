@@ -1,0 +1,1 @@
+{"doc":" Update counters after receiving visit event.\n It will cache the count in memory for one minute and then batch update to the database.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"queuedVisitBucketTask","paramTypes":[],"doc":" Put the merged data into the queue every minute for updating to the database.\n"}],"constructors":[]}

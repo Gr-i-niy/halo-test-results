@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"setClock","paramTypes":["java.time.Clock"],"doc":" Set clock. The method is only for unit test.\n\n @param clock is new clock\n"}],"constructors":[]}

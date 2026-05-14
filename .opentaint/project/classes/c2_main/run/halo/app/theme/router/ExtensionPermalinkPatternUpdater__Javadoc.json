@@ -1,0 +1,1 @@
+{"doc":" {@link ExtensionPermalinkPatternUpdater} to update the value of key\n {@link Constant#PERMALINK_PATTERN_ANNO} in {@link MetadataOperator#getAnnotations()}\n of {@link Extension} when the pattern changed.\n\n @author guqing\n @see Post\n @see Category\n @see Tag\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

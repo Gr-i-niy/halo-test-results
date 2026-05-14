@@ -1,0 +1,1 @@
+{"doc":" A composite {@link RouterFunction} implementation for plugin.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"getRouterFunctions","paramTypes":[],"doc":" Only for testing.\n\n @return maintained router functions.\n"}],"constructors":[]}

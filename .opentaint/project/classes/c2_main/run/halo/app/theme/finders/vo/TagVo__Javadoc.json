@@ -1,0 +1,1 @@
+{"doc":" A value object for {@link Tag}.\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.extension.content.Tag"],"doc":" Convert {@link Tag} to {@link TagVo}.\n\n @param tag tag extension\n @return tag value object\n"}],"constructors":[]}

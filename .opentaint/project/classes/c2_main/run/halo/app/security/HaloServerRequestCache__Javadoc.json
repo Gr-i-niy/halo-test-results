@@ -1,0 +1,1 @@
+{"doc":" Halo server request cache implementation for saving redirect URI from query.\n\n @author johnniang\n","fields":[{"name":"DEFAULT_SAVED_REQUEST_ATTR","doc":" Currently, we have no idea to customize the sessionAttributeName in\n WebSessionServerRequestCache, so we have to copy the attr into here.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

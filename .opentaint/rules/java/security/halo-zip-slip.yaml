@@ -1,0 +1,55 @@
+rules:
+  - id: halo-zip-slip
+    severity: ERROR
+    message: >-
+      Potential Zip Slip: a file name from a zip/archive entry flows into a
+      filesystem write without a post-resolve containment check. A crafted
+      archive entry name (e.g. `../../etc/passwd`) can escape the intended
+      extraction directory.
+    metadata:
+      cwe: CWE-22
+      short-description: Zip Slip via ZipEntry.getName() resolved into a file write
+      full-description: |-
+        Zip Slip occurs when an archive entry name is used to build a path
+        (typically via `Path#resolve(...)`) and then written to disk without
+        validating that the resolved path stays inside the target directory.
+
+        Vulnerable example:
+
+        ```java
+        ZipEntry entry;
+        while ((entry = zis.getNextEntry()) != null) {
+            Path out = targetDir.resolve(entry.getName());
+            Files.copy(zis, out); // VULNERABLE: entry name may contain ../
+        }
+        ```
+
+        Safe example:
+
+        ```java
+        ZipEntry entry;
+        while ((entry = zis.getNextEntry()) != null) {
+            Path out = targetDir.resolve(entry.getName()).normalize();
+            if (!out.startsWith(targetDir.normalize())) {
+                throw new SecurityException("Zip Slip detected");
+            }
+            Files.copy(zis, out);
+        }
+        ```
+
+        Alternative mitigations: strip path components with
+        `org.apache.commons.io.FilenameUtils.getName(entry.getName())`.
+      references:
+        - https://snyk.io/research/zip-slip-vulnerability
+        - https://owasp.org/www-community/attacks/Path_Traversal
+    languages:
+      - java
+    mode: join
+    join:
+      refs:
+        - rule: java/lib/generic/zip-entry-name-source.yaml#zip-entry-name-source
+          as: zip-entry-source
+        - rule: java/lib/generic/halo-zip-slip-sinks.yaml#halo-zip-slip-sinks
+          as: sink
+      on:
+        - 'zip-entry-source.$UNTRUSTED -> sink.$FILE'

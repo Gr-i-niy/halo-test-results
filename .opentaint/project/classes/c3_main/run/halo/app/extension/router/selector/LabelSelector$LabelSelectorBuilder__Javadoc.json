@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"build","paramTypes":[],"doc":" Build the label selector.\n"}],"constructors":[{"name":"<init>","paramTypes":["java.util.List"],"doc":" Create a new label selector builder with the given matchers.\n"}]}

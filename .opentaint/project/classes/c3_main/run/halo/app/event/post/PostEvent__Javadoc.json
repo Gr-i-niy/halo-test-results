@@ -1,0 +1,1 @@
+{"doc":" An abstract class for post events.\n\n @author johnniang\n","fields":[],"enumConstants":[],"methods":[{"name":"getName","paramTypes":[],"doc":" Gets post metadata name.\n\n @return post metadata name\n"}],"constructors":[]}

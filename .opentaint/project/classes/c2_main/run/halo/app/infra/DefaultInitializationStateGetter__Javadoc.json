@@ -1,0 +1,1 @@
+{"doc":" <p>A cache that caches system setup state.</p>\n when setUp state changed, the cache will be updated.\n\n @author guqing\n @since 2.5.2\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

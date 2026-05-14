@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"getKind","paramTypes":[],"doc":" Gets the {@link Ref}s kind.\n\n @return comment subject ref kind\n"},{"name":"getName","paramTypes":[],"doc":" Gets the {@link Ref}s name.\n\n @return comment subject ref name\n"}],"constructors":[]}

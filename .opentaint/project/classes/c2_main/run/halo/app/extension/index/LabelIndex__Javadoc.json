@@ -1,0 +1,1 @@
+{"doc":" Label index implementation.\n\n @param <E> the type of extension\n @author johnniang\n @since 2.22.0\n","fields":[{"name":"emptyLabelsSet","doc":" Set of primary keys of extensions with empty labels.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

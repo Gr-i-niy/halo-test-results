@@ -1,0 +1,1 @@
+{"doc":" A service for {@link AuthProvider}.\n\n @author guqing\n @since 2.4.0\n","fields":[],"enumConstants":[],"methods":[{"name":"getEnabledProviders","paramTypes":[],"doc":" Return a list of enabled AuthProviders sorted by priority.\n"}],"constructors":[]}

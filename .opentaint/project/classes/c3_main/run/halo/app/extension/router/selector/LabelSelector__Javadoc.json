@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"and","paramTypes":["run.halo.app.extension.router.selector.LabelSelector"],"doc":" Returns a new label selector that is the result of ANDing the current selector with the\n given selector.\n\n @param other the selector to AND with\n @return a new label selector\n"}],"constructors":[]}

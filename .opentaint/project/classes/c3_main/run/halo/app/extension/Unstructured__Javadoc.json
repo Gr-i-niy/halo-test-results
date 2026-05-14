@@ -1,0 +1,1 @@
+{"doc":" Unstructured is a generic Extension, which wraps ObjectNode to maintain the Extension data, like\n apiVersion, kind, metadata and others.\n\n @author johnniang\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

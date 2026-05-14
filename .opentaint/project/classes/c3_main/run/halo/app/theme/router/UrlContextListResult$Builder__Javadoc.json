@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"listResult","paramTypes":["run.halo.app.extension.ListResult"],"doc":" Assign value with list result.\n\n @param listResult list result\n @return builder\n"}],"constructors":[]}

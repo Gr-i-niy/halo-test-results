@@ -1,0 +1,1 @@
+{"doc":" <p>Theme extension.</p>\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"nullSafeConditionList","paramTypes":["run.halo.app.core.extension.Theme"],"doc":" Null-safe get {@link ConditionList} from theme status.\n\n @param theme theme must not be null\n @return condition list\n"}],"constructors":[]}

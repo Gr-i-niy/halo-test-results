@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"toCondition","paramTypes":[],"doc":" Convert to a single condition.\n\n @return the condition, never null\n"}],"constructors":[]}

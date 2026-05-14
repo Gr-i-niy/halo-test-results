@@ -1,0 +1,1 @@
+{"doc":" <p>A value fetcher for plugin form configuration.</p>\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"getValues","paramTypes":[],"doc":" Get values from {@link ConfigMap}.\n\n @return a unmodifiable map of values(non-null).\n"}],"constructors":[]}

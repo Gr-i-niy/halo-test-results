@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"INITIALIZED","doc":" Indicates whether the plugin is initialized.\n"},{"name":"PROGRESSING","doc":" Indicates whether the plugin is starting, disabling or deleting.\n"},{"name":"READY","doc":" Indicates whether the plugin is ready.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

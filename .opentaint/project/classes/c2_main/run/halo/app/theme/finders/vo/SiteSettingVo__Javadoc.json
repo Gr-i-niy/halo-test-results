@@ -1,0 +1,1 @@
+{"doc":" Site setting value object for theme.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["java.util.Map"],"doc":" Convert to system {@link ConfigMap} to {@link SiteSettingVo}.\n\n @param data config map data\n @return site setting value object\n"}],"constructors":[]}

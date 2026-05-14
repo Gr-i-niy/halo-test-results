@@ -1,0 +1,1 @@
+{"doc":" Global head injection processor.\n\n @author guqing\n @since 2.0.0\n","fields":[{"name":"PROCESS_FLAG","doc":" Inserting tag will re-trigger this processor, in order to avoid the loop out trigger,\n this flag is required to prevent the loop problem.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

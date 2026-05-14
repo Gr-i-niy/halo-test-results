@@ -1,0 +1,1 @@
+{"doc":" A value object for {@link Category}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.extension.content.Category"],"doc":" Convert {@link Category} to {@link CategoryVo}.\n\n @param category category extension\n @return category value object\n"}],"constructors":[]}

@@ -1,0 +1,78 @@
+rules:
+  - id: halo-yaml-deserialization-sink
+    options:
+      lib: true
+    severity: NOTE
+    message: SnakeYAML load on untrusted data without SafeConstructor
+    metadata:
+      provenance: halo custom
+    languages:
+      - java
+    mode: taint
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              # Direct chained: new Yaml().load(taint)
+              - pattern: new org.yaml.snakeyaml.Yaml().load($UNTRUSTED)
+              - pattern: new org.yaml.snakeyaml.Yaml().loadAs($UNTRUSTED, ...)
+              - pattern: new org.yaml.snakeyaml.Yaml().loadAll($UNTRUSTED)
+              # Via variable: $Y.load(taint) where $Y is a Yaml instance — only flag when $Y is not constructed safely
+              - patterns:
+                  - pattern-either:
+                      - pattern: ($Y).load($UNTRUSTED)
+                      - pattern: ($Y).loadAs($UNTRUSTED, ...)
+                      - pattern: ($Y).loadAll($UNTRUSTED)
+                  - metavariable-pattern:
+                      metavariable: $Y
+                      patterns:
+                        - pattern-either:
+                            - pattern: new org.yaml.snakeyaml.Yaml()
+                            - pattern: new org.yaml.snakeyaml.Yaml($CTOR)
+                        - pattern-not: new org.yaml.snakeyaml.Yaml(new org.yaml.snakeyaml.constructor.SafeConstructor(...))
+              # Halo's YamlUnstructuredLoader: tainted Resource fed to the constructor; .load() is the sink call
+              - pattern: new run.halo.app.infra.utils.YamlUnstructuredLoader($UNTRUSTED).load()
+              - patterns:
+                  - pattern-inside: |
+                      $L = new run.halo.app.infra.utils.YamlUnstructuredLoader($UNTRUSTED);
+                      ...
+                  - pattern: $L.load()
+          - focus-metavariable: $UNTRUSTED
+
+  - id: halo-yaml-deserialization
+    severity: ERROR
+    message: >-
+      Untrusted data is parsed by SnakeYAML without SafeConstructor (or via Halo's
+      YamlUnstructuredLoader, which uses the default Constructor). This can allow an
+      attacker to instantiate arbitrary classes and achieve remote code execution.
+    metadata:
+      cwe:
+        - CWE-502
+      short-description: SnakeYAML unsafe deserialization in Halo
+      full-description: |-
+        Halo parses theme and plugin manifests, configs, and other user-supplied YAML payloads
+        through SnakeYAML. When `new Yaml()` is used (or `YamlUnstructuredLoader`, which extends
+        Spring's `YamlProcessor` with the default Constructor), untrusted YAML can construct
+        arbitrary Java objects via explicit type tags, leading to remote code execution.
+
+        Use `new Yaml(new SafeConstructor())` or a strict allowlist Constructor when parsing
+        attacker-controlled YAML.
+      references:
+        - https://securitylab.github.com/research/swagger-yaml-parser-vulnerability/
+      provenance: halo custom
+    languages:
+      - java
+    mode: join
+    join:
+      refs:
+        - rule: java/lib/generic/servlet-untrusted-data-source.yaml#java-servlet-untrusted-data-source
+          as: servlet-untrusted-data
+        - rule: java/lib/spring/untrusted-data-source.yaml#spring-untrusted-data-source
+          as: spring-untrusted-data
+        - rule: java/lib/spring/webflux-untrusted-data-source.yaml#spring-webflux-untrusted-data-source
+          as: webflux-untrusted-data
+        - rule: halo-yaml-deserialization-sink
+          as: sink
+      on:
+        - 'servlet-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'
+        - 'spring-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'
+        - 'webflux-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'

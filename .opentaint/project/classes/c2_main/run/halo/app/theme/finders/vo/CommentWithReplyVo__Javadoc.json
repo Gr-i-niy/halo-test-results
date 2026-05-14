@@ -1,0 +1,1 @@
+{"doc":" <p>A value object for comment with reply.</p>\n\n @author guqing\n @since 2.14.0\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.theme.finders.vo.CommentVo"],"doc":" Convert {@link CommentVo} to {@link CommentWithReplyVo}.\n"}],"constructors":[]}

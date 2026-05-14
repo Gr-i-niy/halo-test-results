@@ -1,0 +1,65 @@
+rules:
+  - id: halo-ssti
+    severity: ERROR
+    message: >-
+      Potential server-side template injection: untrusted data flows into a
+      Thymeleaf template name / Spring WebFlux ServerResponse.render template name.
+    metadata:
+      cwe:
+        - CWE-94
+        - CWE-1336
+      short-description: SSTI via tainted template name in Halo (Thymeleaf / WebFlux)
+      full-description: |-
+        Halo renders themes via Thymeleaf using `HaloTemplateEngine`
+        (extends `org.thymeleaf.spring6.SpringWebFluxTemplateEngine`) and
+        view-name resolution via `DefaultViewNameResolver`. Templates are
+        ultimately rendered through:
+
+        - `org.thymeleaf.ITemplateEngine.process(String name, IContext ctx)`
+          (and `processThrottled`) — first argument is the template name.
+        - `org.springframework.web.reactive.function.server.ServerResponse$BodyBuilder.render(String name, ...)`
+          — first argument is the view/template name.
+
+        If the template name is attacker-controlled, an attacker can select an
+        arbitrary template (potentially one with sensitive content) or, in some
+        configurations, supply a template expression that gets evaluated by the
+        engine, leading to information disclosure or remote code execution.
+
+        Vulnerable example:
+
+        ```java
+        public Mono<ServerResponse> handle(ServerRequest request) {
+            String tpl = request.queryParam("tpl").orElse("index");
+            return ServerResponse.ok().render(tpl, Map.of()); // VULNERABLE
+        }
+        ```
+
+        Safe example:
+
+        ```java
+        public Mono<ServerResponse> handle(ServerRequest request) {
+            String tpl = request.queryParam("tpl").orElse("index");
+            String view = switch (tpl) {
+                case "index" -> "index";
+                case "post"  -> "post";
+                default -> "index";
+            };
+            return ServerResponse.ok().render(view, Map.of(\"name\", tpl)); // model var is fine
+        }
+        ```
+      references:
+        - https://portswigger.net/web-security/server-side-template-injection
+    languages:
+      - java
+    mode: join
+    join:
+      refs:
+        - rule: java/lib/spring/webflux-untrusted-data-source.yaml#spring-webflux-untrusted-data-source
+          as: webflux-untrusted-data
+        - rule: java/lib/spring/untrusted-data-source.yaml#spring-untrusted-data-source
+          as: spring-untrusted-data
+        - rule: java/lib/halo-ssti-sinks.yaml#halo-ssti-sinks
+          as: sink
+      on:
+        - 'webflux-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'
+        - 'spring-untrusted-data.$UNTRUSTED -> sink.$UNTRUSTED'

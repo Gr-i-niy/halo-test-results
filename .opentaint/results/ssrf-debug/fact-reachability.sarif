@@ -1,0 +1,43 @@
+{
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "/home/grigoriy/oss_projects/halo-slopus-2/.opentaint/project/sources/"
+                }
+            },
+            "tool": {
+                "driver": {
+                    "name": "OpenTaint",
+                    "organization": "Seqra",
+                    "rules": [
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Halo accepts URLs from clients (e.g. `UploadFromUrlRequest.url`) and fetches them\nthrough Spring `WebClient` / `RestTemplate` / `java.net.URL.openConnection`. If the\nURL is not validated against an allow-list, an attacker may force the server to issue\nrequests to internal hosts (cloud metadata services, internal admin endpoints, etc.).",
+                                "text": "Halo accepts URLs from clients (e.g. `UploadFromUrlRequest.url`) and fetches them\nthrough Spring `WebClient` / `RestTemplate` / `java.net.URL.openConnection`. If the\nURL is not validated against an allow-list, an attacker may force the server to issue\nrequests to internal hosts (cloud metadata services, internal admin endpoints, etc.)."
+                            },
+                            "id": "java.security.halo-ssrf",
+                            "name": "java.security.halo-ssrf",
+                            "properties": {
+                                "tags": [
+                                    "CWE-918"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Potential server-side request forgery (SSRF) in Halo"
+                            }
+                        }
+                    ],
+                    "semanticVersion": "dev-8d9acc2",
+                    "version": "analyzer/2026.05.07.5236e63"
+                }
+            },
+            "results": []
+        }
+    ]
+}

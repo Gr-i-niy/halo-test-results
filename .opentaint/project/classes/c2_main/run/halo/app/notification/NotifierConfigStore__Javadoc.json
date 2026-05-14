@@ -1,0 +1,1 @@
+{"doc":" <p>{@link NotifierConfigStore} to store notifier config.</p>\n <p>It provides methods to fetch and save config for receiver and sender.</p>\n\n @author guqing\n @since 2.10.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

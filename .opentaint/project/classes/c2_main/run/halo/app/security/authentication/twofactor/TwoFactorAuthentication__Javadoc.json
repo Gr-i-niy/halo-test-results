@@ -1,0 +1,1 @@
+{"doc":" Authentication token for two-factor authentication.\n\n @author johnniang\n","fields":[],"enumConstants":[],"methods":[],"constructors":[{"name":"<init>","paramTypes":["org.springframework.security.core.Authentication"],"doc":" Creates a token with the supplied array of authorities.\n\n @param previous the previous authentication\n"}]}

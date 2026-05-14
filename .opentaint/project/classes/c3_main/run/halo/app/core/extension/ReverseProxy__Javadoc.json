@@ -1,0 +1,1 @@
+{"doc":" <p>The reverse proxy custom resource is used to configure a path to proxy it to a directory or\n file.</p>\n <p>HTTP proxy may be added in the future.</p>\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

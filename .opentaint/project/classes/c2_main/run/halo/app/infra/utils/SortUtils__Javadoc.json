@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"resolve","paramTypes":["java.util.List"],"doc":" <p>Resolve from direction params, e.g. \"name,asc\" or \"name\"</p>\n\n @param directionParams direction params\n @return sort object\n"}],"constructors":[]}

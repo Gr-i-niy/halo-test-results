@@ -1,0 +1,1 @@
+{"doc":" A default implementation of {@link ReactiveSettingFetcher}.\n\n @author guqing\n @since 2.0.0\n","fields":[{"name":"applicationContext","doc":" The application context of the plugin.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

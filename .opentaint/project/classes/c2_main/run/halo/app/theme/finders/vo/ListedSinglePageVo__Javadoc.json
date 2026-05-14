@@ -1,0 +1,1 @@
+{"doc":" A value object for {@link SinglePage}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.extension.content.SinglePage"],"doc":" Convert {@link SinglePage} to {@link ListedSinglePageVo}.\n\n @param singlePage single page extension\n @return special page value object\n"}],"constructors":[]}

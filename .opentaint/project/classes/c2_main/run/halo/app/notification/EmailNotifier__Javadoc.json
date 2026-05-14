@@ -1,0 +1,1 @@
+{"doc":" <p>A notifier that can send email.</p>\n\n @author guqing\n @see ReactiveNotifier\n @see JavaMailSenderImpl\n @since 2.10.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

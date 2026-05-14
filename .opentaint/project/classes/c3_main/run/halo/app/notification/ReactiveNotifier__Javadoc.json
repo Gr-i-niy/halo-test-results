@@ -1,0 +1,1 @@
+{"doc":" Notifier to notify user.\n\n @author guqing\n @since 2.10.0\n","fields":[],"enumConstants":[],"methods":[{"name":"notify","paramTypes":["run.halo.app.notification.NotificationContext"],"doc":" Notify user.\n\n @param context notification context must not be null\n"}],"constructors":[]}

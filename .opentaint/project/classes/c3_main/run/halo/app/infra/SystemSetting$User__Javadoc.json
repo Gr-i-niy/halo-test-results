@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"avatarPolicy","doc":" @deprecated since 2.22.0, use {@link Attachment} instead.\n"},{"name":"ucAttachmentPolicy","doc":" @deprecated since 2.22.0, use {@link Attachment} instead.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

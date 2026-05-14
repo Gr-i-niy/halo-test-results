@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"fromWidth","paramTypes":["java.lang.String"],"doc":" Convert width string to {@link ThumbnailSize}.\n\n @param width width string\n"},{"name":"fromName","paramTypes":["java.lang.String"],"doc":" Convert name to {@link ThumbnailSize}.\n"}],"constructors":[]}

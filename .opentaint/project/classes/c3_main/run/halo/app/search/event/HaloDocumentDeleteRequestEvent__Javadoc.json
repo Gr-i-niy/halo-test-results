@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[],"constructors":[{"name":"<init>","paramTypes":["java.lang.Object","java.lang.Iterable"],"doc":" Construct a new {@code HaloDocumentDeleteRequestEvent} instance.\n\n @param source The source of the event.\n @param docIds If the document IDs are not provided, all documents will be deleted.\n"}]}

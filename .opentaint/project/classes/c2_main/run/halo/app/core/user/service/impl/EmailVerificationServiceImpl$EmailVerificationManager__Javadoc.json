@@ -1,0 +1,1 @@
+{"doc":" A simple email verification manager that stores the verification code in memory.\n It is a thread-safe class.\n\n @author guqing\n @since 2.11.0\n","fields":[],"enumConstants":[],"methods":[{"name":"contains","paramTypes":["java.lang.String","java.lang.String"],"doc":" Only for test.\n"}],"constructors":[]}

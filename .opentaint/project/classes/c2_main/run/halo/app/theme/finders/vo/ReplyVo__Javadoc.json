@@ -1,0 +1,1 @@
+{"doc":" A value object for {@link Reply}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.extension.content.Reply"],"doc":" Convert {@link Reply} to {@link ReplyVo}.\n\n @param reply reply extension\n @return a value object for {@link Reply}\n"}],"constructors":[]}

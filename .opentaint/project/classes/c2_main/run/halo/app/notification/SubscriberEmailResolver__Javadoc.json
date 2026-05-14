@@ -1,0 +1,1 @@
+{"doc":" <p>{@link SubscriberEmailResolver} used to resolve email from {@link Subscription.Subscriber}\n .</p>\n\n @author guqing\n @since 2.10.0\n","fields":[],"enumConstants":[],"methods":[{"name":"ofEmail","paramTypes":["java.lang.String"],"doc":" Creates an email subscriber from email.\n\n @param email email\n @return email subscriber\n"}],"constructors":[]}

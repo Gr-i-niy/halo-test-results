@@ -1,0 +1,1 @@
+{"doc":" The supplier to gets the project version.\n If it cannot be obtained, return 0.0.0.\n\n @author guqing\n @see <a href=\"https://semver.org\">Semantic Versioning 2.0.0</a>\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

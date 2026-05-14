@@ -1,0 +1,1 @@
+{"doc":" A value object for {@link Comment}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.extension.content.Comment"],"doc":" Convert {@link Comment} to {@link CommentVo}.\n\n @param comment comment extension\n @return a value object for {@link Comment}\n"}],"constructors":[]}

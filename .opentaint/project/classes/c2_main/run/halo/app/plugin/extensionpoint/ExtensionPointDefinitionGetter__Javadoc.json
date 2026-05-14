@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"getByClassName","paramTypes":["java.lang.String"],"doc":" Gets extension point definition by extension point class.\n <p>Retrieve by filedSelector: <code>spec.className</code></p>\n\n @param className extension point class name\n"}],"constructors":[]}

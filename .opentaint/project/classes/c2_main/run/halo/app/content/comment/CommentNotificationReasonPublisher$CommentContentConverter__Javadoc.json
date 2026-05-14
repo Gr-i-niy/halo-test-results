@@ -1,0 +1,1 @@
+{"doc":" Comment content converter, convert relative links to absolute links.\n","fields":[],"enumConstants":[],"methods":[{"name":"convertRelativeLinks","paramTypes":["java.lang.String"],"doc":" Convert relative links to absolute links.\n\n @param content the content to convert\n @return the converted content\n"}],"constructors":[]}

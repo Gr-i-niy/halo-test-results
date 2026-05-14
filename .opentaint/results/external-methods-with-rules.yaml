@@ -1,0 +1,443 @@
+- method: "java.lang.invoke.StringConcatFactory#makeConcatWithConstants"
+  signature: "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;"
+  factPositions:
+  - "arg(0)"
+  - "arg(1)"
+  - "arg(2)"
+  callSites: 3
+- method: "reactor.core.publisher.Mono#filter"
+  signature: "(Ljava/util/function/Predicate;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "java.util.stream.Stream#reduce"
+  signature: "(Ljava/lang/Object;Ljava/util/function/BinaryOperator;)Ljava/lang/Object;"
+  factPositions:
+  - "arg(0)"
+  - "arg(1)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#onErrorResume"
+  signature: "(Ljava/util/function/Function;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#defaultIfEmpty"
+  signature: "(Ljava/lang/Object;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "java.util.Map#put"
+  signature: "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  - "arg(1)"
+  callSites: 2
+- method: "java.lang.StringBuilder#append"
+  signature: "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#delayUntil"
+  signature: "(Ljava/util/function/Function;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "java.util.Optional#orElseThrow"
+  signature: "(Ljava/util/function/Supplier;)Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#doOnError"
+  signature: "(Ljava/util/function/Consumer;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Flux#filter"
+  signature: "(Ljava/util/function/Predicate;)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "java.util.Optional#orElseGet"
+  signature: "(Ljava/util/function/Supplier;)Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Flux#sort"
+  signature: "(Ljava/util/Comparator;)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#doOnError"
+  signature: "(Ljava/lang/Class;Ljava/util/function/Consumer;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(1)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#doOnSuccess"
+  signature: "(Ljava/util/function/Consumer;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "java.util.Optional#map"
+  signature: "(Ljava/util/function/Function;)Ljava/util/Optional;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#doOnNext"
+  signature: "(Ljava/util/function/Consumer;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#switchIfEmpty"
+  signature: "(Lreactor/core/publisher/Mono;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Mono#then"
+  signature: "(Lreactor/core/publisher/Mono;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "java.util.Map#putAll"
+  signature: "(Ljava/util/Map;)V"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "reactor.core.publisher.Flux#doOnNext"
+  signature: "(Ljava/util/function/Consumer;)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "<this>"
+  - "arg(0)"
+  callSites: 2
+- method: "java.util.Objects#requireNonNullElseGet"
+  signature: "(Ljava/lang/Object;Ljava/util/function/Supplier;)Ljava/lang/Object;"
+  factPositions:
+  - "arg(0)"
+  - "arg(1)"
+  callSites: 2
+- method: "java.net.URI#toASCIIString"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.util.Map#get"
+  signature: "(Ljava/lang/Object;)Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Mono#block"
+  signature: "()Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#fromIterable"
+  signature: "(Ljava/lang/Iterable;)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "org.springframework.http.HttpHeaders#getFirst"
+  signature: "(Ljava/lang/String;)Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.net.URI#create"
+  signature: "(Ljava/lang/String;)Ljava/net/URI;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.util.function.Tuple2#getT1"
+  signature: "()Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.util.function.Tuples#of"
+  signature: "(Ljava/lang/Object;Ljava/lang/Object;)Lreactor/util/function/Tuple2;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.core.publisher.Mono#cache"
+  signature: "()Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.util.Optional#get"
+  signature: "()Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#cache"
+  signature: "()Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.util.function.Tuple2#getT2"
+  signature: "()Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.util.Optional#orElse"
+  signature: "(Ljava/lang/Object;)Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "org.springframework.http.HttpHeaders#getOrEmpty"
+  signature: "(Ljava/lang/String;)Ljava/util/List;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.net.URL#toString"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#concatWith"
+  signature: "(Lorg/reactivestreams/Publisher;)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "java.lang.String#substring"
+  signature: "(II)Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.net.URI#toURL"
+  signature: "()Ljava/net/URL;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.lang.String#toLowerCase"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "org.apache.commons.lang3.ObjectUtils#defaultIfNull"
+  signature: "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+  factPositions:
+  - "arg(1)"
+  callSites: 1
+- method: "com.fasterxml.jackson.databind.ObjectMapper#convertValue"
+  signature: "(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "java.nio.file.Paths#get"
+  signature: "(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "java.util.Map#getOrDefault"
+  signature: "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "org.springframework.web.util.UriComponentsBuilder#queryParam"
+  signature: "(Ljava/lang/String;[Ljava/lang/Object;)Lorg/springframework/web/util/UriComponentsBuilder;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.net.URI#getAuthority"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "org.springframework.web.reactive.function.server.ServerRequest$Headers#asHttpHeaders"
+  signature: "()Lorg/springframework/http/HttpHeaders;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.net.URI#getRawQuery"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.util.Optional#ofNullable"
+  signature: "(Ljava/lang/Object;)Ljava/util/Optional;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#blockFirst"
+  signature: "()Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "org.apache.commons.lang3.StringUtils#defaultIfBlank"
+  signature: "(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "java.lang.String#valueOf"
+  signature: "(Ljava/lang/Object;)Ljava/lang/String;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#collectList"
+  signature: "()Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.io.Serializable#toString"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Mono#justOrEmpty"
+  signature: "(Ljava/lang/Object;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.core.publisher.Mono#fromFuture"
+  signature: "(Ljava/util/function/Supplier;Z)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#from"
+  signature: "(Lorg/reactivestreams/Publisher;)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.core.publisher.Mono#just"
+  signature: "(Ljava/lang/Object;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "java.net.URI#getRawFragment"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.nio.file.Path#normalize"
+  signature: "()Ljava/nio/file/Path;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.net.URL#toURI"
+  signature: "()Ljava/net/URI;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "org.springframework.web.reactive.function.server.ServerRequest$Headers#accept"
+  signature: "()Ljava/util/List;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "org.springframework.util.MultiValueMap#getFirst"
+  signature: "(Ljava/lang/Object;)Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#next"
+  signature: "()Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.util.Map#keySet"
+  signature: "()Ljava/util/Set;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.util.Objects#requireNonNull"
+  signature: "(Ljava/lang/Object;)Ljava/lang/Object;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#then"
+  signature: "(Lreactor/core/publisher/Mono;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "org.springframework.util.StringUtils#cleanPath"
+  signature: "(Ljava/lang/String;)Ljava/lang/String;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "org.springframework.core.io.PathResource#<init>"
+  signature: "(Ljava/nio/file/Path;)V"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "java.lang.Object#getClass"
+  signature: "()Ljava/lang/Class;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#cast"
+  signature: "(Ljava/lang/Class;)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.lang.Class#getName"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Mono#retryWhen"
+  signature: "(Lreactor/util/retry/Retry;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.util.Optional#orElseThrow"
+  signature: "()Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#buffer"
+  signature: "(I)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.nio.file.Path#resolve"
+  signature: "(Ljava/lang/String;)Ljava/nio/file/Path;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#fromStream"
+  signature: "(Ljava/util/function/Supplier;)Lreactor/core/publisher/Flux;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "org.springframework.web.reactive.function.server.ServerRequest$Headers#contentType"
+  signature: "()Ljava/util/Optional;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Flux#then"
+  signature: "()Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Mono#block"
+  signature: "(Ljava/time/Duration;)Ljava/lang/Object;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "java.lang.StringBuilder#toString"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1
+- method: "reactor.core.publisher.Mono#justOrEmpty"
+  signature: "(Ljava/util/Optional;)Lreactor/core/publisher/Mono;"
+  factPositions:
+  - "arg(0)"
+  callSites: 1
+- method: "java.net.URI#getPath"
+  signature: "()Ljava/lang/String;"
+  factPositions:
+  - "<this>"
+  callSites: 1

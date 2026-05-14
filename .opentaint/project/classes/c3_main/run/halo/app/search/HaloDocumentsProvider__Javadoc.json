@@ -1,0 +1,1 @@
+{"doc":" Halo documents provider. This interface is used to rebuild the search index.\n\n @author johnniang\n","fields":[],"enumConstants":[],"methods":[{"name":"fetchAll","paramTypes":[],"doc":" Fetch all halo documents.\n\n @return all halo documents\n"},{"name":"getType","paramTypes":[],"doc":" Get type of documents.\n\n @return type of documents\n"}],"constructors":[]}

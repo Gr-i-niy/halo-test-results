@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"setWebClient","paramTypes":["org.springframework.web.reactive.function.client.WebClient"],"doc":" Only for testing purpose.\n\n @param webClient new web client\n"}],"constructors":[]}

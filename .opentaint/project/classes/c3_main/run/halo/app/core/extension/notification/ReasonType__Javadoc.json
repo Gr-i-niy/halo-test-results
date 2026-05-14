@@ -1,0 +1,1 @@
+{"doc":" <p>{@link ReasonType} is a custom extension that defines a type of reason.</p>\n <p>One {@link ReasonType} can have multiple {@link Reason}s to notify.</p>\n\n @author guqing\n @see NotificationTemplate\n @see Reason\n @since 2.10.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

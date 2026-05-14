@@ -1,0 +1,1 @@
+{"doc":" JWT authentication converter that skips PAT tokens. We should skip PAT tokens here because\n they are handled by a different authentication mechanism.\n\n @param delegate the delegate converter\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

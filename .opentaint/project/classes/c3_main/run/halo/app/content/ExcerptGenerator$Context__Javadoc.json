@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"content","doc":" html content.\n"},{"name":"keywords","doc":" keywords in the content to help the excerpt generation more accurate.\n"},{"name":"maxLength","doc":" Max length of the generated excerpt.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

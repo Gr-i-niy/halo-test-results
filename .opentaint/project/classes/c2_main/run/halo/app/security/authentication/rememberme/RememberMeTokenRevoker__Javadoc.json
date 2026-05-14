@@ -1,0 +1,1 @@
+{"doc":" Remember me token revoker.\n <p>\n Listen to password changed event and revoke remember me token.\n </p>\n Maybe you should consider revoke remember me token when user logout or username changed.\n\n @author guqing\n @since 2.17.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

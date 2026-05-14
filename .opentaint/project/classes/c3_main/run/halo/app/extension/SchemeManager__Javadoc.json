@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"register","paramTypes":["java.lang.Class"],"doc":" Registers an Extension using its type.\n\n @param type is Extension type.\n @param <E> Extension class.\n"}],"constructors":[]}

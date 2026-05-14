@@ -1,0 +1,1 @@
+{"doc":" Search service is used to search content.\n\n @author johnniang\n @since 2.17.0\n","fields":[],"enumConstants":[],"methods":[{"name":"search","paramTypes":["run.halo.app.search.SearchOption"],"doc":" Perform search.\n\n @param option search option must not be null\n @return search result\n"}],"constructors":[]}

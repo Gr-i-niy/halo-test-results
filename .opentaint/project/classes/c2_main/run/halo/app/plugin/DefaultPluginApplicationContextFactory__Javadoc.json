@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"create","paramTypes":["java.lang.String"],"doc":" Create and refresh application context. Make sure the plugin has already loaded\n before.\n\n @param pluginId plugin id\n @return refresh application context for the plugin.\n"}],"constructors":[]}

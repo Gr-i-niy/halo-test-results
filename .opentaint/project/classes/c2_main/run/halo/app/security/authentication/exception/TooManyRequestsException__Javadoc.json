@@ -1,0 +1,1 @@
+{"doc":" Too many requests exception while authenticating. Because\n {@link RateLimitExceededException} is not a subclass of\n {@link AuthenticationException}, we need to create a new exception class to map it.\n\n @author johnniang\n @since 2.20.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

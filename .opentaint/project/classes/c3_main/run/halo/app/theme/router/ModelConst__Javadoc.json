@@ -1,0 +1,1 @@
+{"doc":" Static variable keys for view model.\n\n @author guqing\n @since 2.0.0\n","fields":[{"name":"NO_CACHE","doc":" This key is used to prevent caching from cache plugins.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":" <p>Sends a notification when a new device login,It listens for {@link NewDeviceLoginEvent}\n asynchronously.</p>\n\n @author guqing\n @since 2.17.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

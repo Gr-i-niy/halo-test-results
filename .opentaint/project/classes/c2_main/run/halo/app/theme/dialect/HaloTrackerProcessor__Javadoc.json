@@ -1,0 +1,1 @@
+{"doc":" Get {@link GroupVersionKind} and {@code plural} from the view model to construct tracker\n script tag and insert it into the head tag.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

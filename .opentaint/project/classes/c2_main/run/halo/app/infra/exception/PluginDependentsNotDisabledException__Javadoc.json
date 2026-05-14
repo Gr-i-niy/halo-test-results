@@ -1,0 +1,1 @@
+{"doc":" Plugin dependents not disabled exception.\n\n @author johnniang\n","fields":[],"enumConstants":[],"methods":[],"constructors":[{"name":"<init>","paramTypes":["java.util.List"],"doc":" Instantiates a new Plugin dependents not disabled exception.\n\n @param dependents dependents that are not disabled\n"}]}

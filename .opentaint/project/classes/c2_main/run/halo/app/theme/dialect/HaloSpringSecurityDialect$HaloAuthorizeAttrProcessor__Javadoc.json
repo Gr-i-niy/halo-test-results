@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"dummyAuthorize","paramTypes":["org.springframework.security.core.Authentication"],"doc":" This method is only used to create a method invocation for the expression parser.\n\n @param authentication authentication object\n @return result of authorization expression evaluation\n"}],"constructors":[]}

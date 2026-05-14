@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"get","paramTypes":["java.lang.String"],"doc":" Gets extension definition by extension definition name.\n\n @param name extension definition name\n"}],"constructors":[]}

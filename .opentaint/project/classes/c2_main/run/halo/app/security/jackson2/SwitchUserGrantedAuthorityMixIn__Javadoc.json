@@ -1,0 +1,1 @@
+{"doc":" Jackson mixin class to serialize/deserialize {@link SwitchUserGrantedAuthority}.\n <b>This class is copied from repository spring-projects/spring-security.</b>\n\n @author Markus Heiden\n @see WebServletJackson2Module\n @see org.springframework.security.jackson2.SecurityJackson2Modules\n @since 6.3\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

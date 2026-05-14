@@ -1,0 +1,1 @@
+{"doc":" A {@link PropertyAccessor} that wraps the original {@link ReflectivePropertyAccessor} and\n blocks the reactive value.\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

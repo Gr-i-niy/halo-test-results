@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"MIN_UPDATE_GAP","doc":" Minimal duration gap of personal access token update.\n"}],"enumConstants":[],"methods":[{"name":"setClock","paramTypes":["java.time.Clock"],"doc":" Set new clock. Only for testing.\n\n @param clock new clock\n"}],"constructors":[]}

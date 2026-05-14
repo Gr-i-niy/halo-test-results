@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"version","doc":" plugin version.\n\n @see <a href=\"semver.org\">semantic version</a>\n"},{"name":"requires","doc":" SemVer format.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

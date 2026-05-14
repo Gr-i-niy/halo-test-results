@@ -1,0 +1,1 @@
+{"doc":" <p>Reconciler for {@link Post}.</p>\n\n <p>things to do:</p>\n <ul>\n 1. generate permalink\n 2. generate excerpt if auto generate is enabled\n </ul>\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"isSafeHtml","paramTypes":["java.lang.String"],"doc":" Check if the given html is a safe HTML.\n\n @param html html content\n @return true if the html is safe, false otherwise\n"}],"constructors":[]}

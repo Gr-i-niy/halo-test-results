@@ -1,0 +1,1 @@
+{"doc":"","fields":[],"enumConstants":[],"methods":[{"name":"toListOptions","paramTypes":[],"doc":" Build {@link ListOptions} from query params.\n\n @return a list options.\n"},{"name":"toComparator","paramTypes":[],"doc":" Build comparator from sort.\n\n @param <T> Extension type\n @return comparator\n"}],"constructors":[]}

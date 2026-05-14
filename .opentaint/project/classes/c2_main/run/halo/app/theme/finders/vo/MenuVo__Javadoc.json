@@ -1,0 +1,1 @@
+{"doc":" A value object for {@link Menu}.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"from","paramTypes":["run.halo.app.core.extension.Menu"],"doc":" Convert {@link Menu} to {@link MenuVo}.\n\n @param menu menu extension\n @return menu value object\n"}],"constructors":[]}

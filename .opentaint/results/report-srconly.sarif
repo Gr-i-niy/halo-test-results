@@ -1,0 +1,942 @@
+{
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "/home/grigoriy/oss_projects/halo-slopus-2/.opentaint/project/sources/"
+                }
+            },
+            "tool": {
+                "driver": {
+                    "name": "OpenTaint",
+                    "organization": "Seqra",
+                    "rules": [
+                        {
+                            "defaultConfiguration": {
+                                "level": "warning"
+                            },
+                            "fullDescription": {
+                                "markdown": "Apache Lucene's query parsers interpret reserved characters\n(`+ - && || ! ( ) { } [ ] ^ \" ~ * ? : \\ /`) as query syntax. When\nattacker-controlled input is concatenated into a query string and\nhanded to `QueryParser.parse(String)`,\n`StandardQueryParser.parse(...)`, or `SimpleQueryParser.parse(...)`\nwithout escaping, the attacker can:\n\n- Trigger query parser exceptions (denial of service / error oracle).\n- Inject wildcards (`*`, `?`) to broaden the search beyond intent.\n- Build catastrophic regex / fuzzy queries that exhaust CPU/memory.\n\nThe recommended sanitizer is\n`org.apache.lucene.queryparser.classic.QueryParser.escape(String)`,\nwhich backslash-escapes every reserved character.",
+                                "text": "Apache Lucene's query parsers interpret reserved characters\n(`+ - && || ! ( ) { } [ ] ^ \" ~ * ? : \\ /`) as query syntax. When\nattacker-controlled input is concatenated into a query string and\nhanded to `QueryParser.parse(String)`,\n`StandardQueryParser.parse(...)`, or `SimpleQueryParser.parse(...)`\nwithout escaping, the attacker can:\n\n- Trigger query parser exceptions (denial of service / error oracle).\n- Inject wildcards (`*`, `?`) to broaden the search beyond intent.\n- Build catastrophic regex / fuzzy queries that exhaust CPU/memory.\n\nThe recommended sanitizer is\n`org.apache.lucene.queryparser.classic.QueryParser.escape(String)`,\nwhich backslash-escapes every reserved character."
+                            },
+                            "id": "java.security.halo-lucene-injection",
+                            "name": "java.security.halo-lucene-injection",
+                            "properties": {
+                                "tags": [
+                                    "CWE-74",
+                                    "data-query-injection"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Lucene query injection via unsanitized user input"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Halo parses theme and plugin manifests, configs, and other user-supplied YAML payloads\nthrough SnakeYAML. When `new Yaml()` is used (or `YamlUnstructuredLoader`, which extends\nSpring's `YamlProcessor` with the default Constructor), untrusted YAML can construct\narbitrary Java objects via explicit type tags, leading to remote code execution.\n\nUse `new Yaml(new SafeConstructor())` or a strict allowlist Constructor when parsing\nattacker-controlled YAML.",
+                                "text": "Halo parses theme and plugin manifests, configs, and other user-supplied YAML payloads\nthrough SnakeYAML. When `new Yaml()` is used (or `YamlUnstructuredLoader`, which extends\nSpring's `YamlProcessor` with the default Constructor), untrusted YAML can construct\narbitrary Java objects via explicit type tags, leading to remote code execution.\n\nUse `new Yaml(new SafeConstructor())` or a strict allowlist Constructor when parsing\nattacker-controlled YAML."
+                            },
+                            "id": "java.security.halo-yaml-deserialization",
+                            "name": "java.security.halo-yaml-deserialization",
+                            "properties": {
+                                "tags": [
+                                    "CWE-502"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "SnakeYAML unsafe deserialization in Halo"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "warning"
+                            },
+                            "fullDescription": {
+                                "markdown": "Halo is built on Spring WebFlux. Several flows accept a redirect target\n(e.g. saved-request URL cache, `HaloRedirectAuthenticationSuccessHandler`,\npreauth flows). If untrusted input reaches a WebFlux redirect sink without\nallowlist validation, the application becomes an open redirect.\n\nSources (untrusted data):\n- `ServerRequest` accessors in WebFlux handlers (query params, path vars,\n  headers, body, cookies, multipart, form data)\n- Spring controller `@RequestParam`, `@PathVariable`, `@RequestHeader`, body\n- Servlet `HttpServletRequest.getParameter(...)`, headers, cookies\n\nSinks (combined into a single library rule):\n- WebFlux: `ServerResponse.temporaryRedirect/permanentRedirect/seeOther(URI)`,\n  `HttpHeaders.setLocation/add/set(\"Location\", ...)`\n- Spring MVC: `RedirectView`, `ModelAndView(\"redirect:...\")`, `\"redirect:\" + url`\n- Servlet: `HttpServletResponse.sendRedirect`, `addHeader(\"Location\", ...)`\n\nMitigation: validate redirect targets against a strict allowlist of paths\nor hosts before constructing the redirect.",
+                                "text": "Halo is built on Spring WebFlux. Several flows accept a redirect target\n(e.g. saved-request URL cache, `HaloRedirectAuthenticationSuccessHandler`,\npreauth flows). If untrusted input reaches a WebFlux redirect sink without\nallowlist validation, the application becomes an open redirect.\n\nSources (untrusted data):\n- `ServerRequest` accessors in WebFlux handlers (query params, path vars,\n  headers, body, cookies, multipart, form data)\n- Spring controller `@RequestParam`, `@PathVariable`, `@RequestHeader`, body\n- Servlet `HttpServletRequest.getParameter(...)`, headers, cookies\n\nSinks (combined into a single library rule):\n- WebFlux: `ServerResponse.temporaryRedirect/permanentRedirect/seeOther(URI)`,\n  `HttpHeaders.setLocation/add/set(\"Location\", ...)`\n- Spring MVC: `RedirectView`, `ModelAndView(\"redirect:...\")`, `\"redirect:\" + url`\n- Servlet: `HttpServletResponse.sendRedirect`, `addHeader(\"Location\", ...)`\n\nMitigation: validate redirect targets against a strict allowlist of paths\nor hosts before constructing the redirect."
+                            },
+                            "id": "java.security.halo-open-redirect",
+                            "name": "java.security.halo-open-redirect",
+                            "properties": {
+                                "tags": [
+                                    "CWE-601"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Open redirect in Halo (Spring WebFlux + Spring Security)"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Potential OS command injection: command line depends on a Spring WebFlux ServerRequest-derived value",
+                                "text": "Potential OS command injection: command line depends on a Spring WebFlux ServerRequest-derived value"
+                            },
+                            "id": "java.security.webflux-command-injection-test",
+                            "name": "java.security.webflux-command-injection-test",
+                            "properties": {
+                                "tags": [
+                                    "CWE-78"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Command injection from Spring WebFlux ServerRequest"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Zip Slip occurs when an archive entry name is used to build a path\n(typically via `Path#resolve(...)`) and then written to disk without\nvalidating that the resolved path stays inside the target directory.\n\nVulnerable example:\n\n```java\nZipEntry entry;\nwhile ((entry = zis.getNextEntry()) != null) {\n    Path out = targetDir.resolve(entry.getName());\n    Files.copy(zis, out); // VULNERABLE: entry name may contain ../\n}\n```\n\nSafe example:\n\n```java\nZipEntry entry;\nwhile ((entry = zis.getNextEntry()) != null) {\n    Path out = targetDir.resolve(entry.getName()).normalize();\n    if (!out.startsWith(targetDir.normalize())) {\n        throw new SecurityException(\"Zip Slip detected\");\n    }\n    Files.copy(zis, out);\n}\n```\n\nAlternative mitigations: strip path components with\n`org.apache.commons.io.FilenameUtils.getName(entry.getName())`.",
+                                "text": "Zip Slip occurs when an archive entry name is used to build a path\n(typically via `Path#resolve(...)`) and then written to disk without\nvalidating that the resolved path stays inside the target directory.\n\nVulnerable example:\n\n```java\nZipEntry entry;\nwhile ((entry = zis.getNextEntry()) != null) {\n    Path out = targetDir.resolve(entry.getName());\n    Files.copy(zis, out); // VULNERABLE: entry name may contain ../\n}\n```\n\nSafe example:\n\n```java\nZipEntry entry;\nwhile ((entry = zis.getNextEntry()) != null) {\n    Path out = targetDir.resolve(entry.getName()).normalize();\n    if (!out.startsWith(targetDir.normalize())) {\n        throw new SecurityException(\"Zip Slip detected\");\n    }\n    Files.copy(zis, out);\n}\n```\n\nAlternative mitigations: strip path components with\n`org.apache.commons.io.FilenameUtils.getName(entry.getName())`."
+                            },
+                            "id": "java.security.halo-zip-slip",
+                            "name": "java.security.halo-zip-slip",
+                            "properties": {
+                                "tags": [
+                                    "CWE-22"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Zip Slip via ZipEntry.getName() resolved into a file write"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Halo accepts URLs from clients (e.g. `UploadFromUrlRequest.url`) and fetches them\nthrough Spring `WebClient` / `RestTemplate` / `java.net.URL.openConnection`. If the\nURL is not validated against an allow-list, an attacker may force the server to issue\nrequests to internal hosts (cloud metadata services, internal admin endpoints, etc.).",
+                                "text": "Halo accepts URLs from clients (e.g. `UploadFromUrlRequest.url`) and fetches them\nthrough Spring `WebClient` / `RestTemplate` / `java.net.URL.openConnection`. If the\nURL is not validated against an allow-list, an attacker may force the server to issue\nrequests to internal hosts (cloud metadata services, internal admin endpoints, etc.)."
+                            },
+                            "id": "java.security.halo-ssrf",
+                            "name": "java.security.halo-ssrf",
+                            "properties": {
+                                "tags": [
+                                    "CWE-918"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Potential server-side request forgery (SSRF) in Halo"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Halo renders themes via Thymeleaf using `HaloTemplateEngine`\n(extends `org.thymeleaf.spring6.SpringWebFluxTemplateEngine`) and\nview-name resolution via `DefaultViewNameResolver`. Templates are\nultimately rendered through:\n\n- `org.thymeleaf.ITemplateEngine.process(String name, IContext ctx)`\n  (and `processThrottled`) — first argument is the template name.\n- `org.springframework.web.reactive.function.server.ServerResponse$BodyBuilder.render(String name, ...)`\n  — first argument is the view/template name.\n\nIf the template name is attacker-controlled, an attacker can select an\narbitrary template (potentially one with sensitive content) or, in some\nconfigurations, supply a template expression that gets evaluated by the\nengine, leading to information disclosure or remote code execution.\n\nVulnerable example:\n\n```java\npublic Mono<ServerResponse> handle(ServerRequest request) {\n    String tpl = request.queryParam(\"tpl\").orElse(\"index\");\n    return ServerResponse.ok().render(tpl, Map.of()); // VULNERABLE\n}\n```\n\nSafe example:\n\n```java\npublic Mono<ServerResponse> handle(ServerRequest request) {\n    String tpl = request.queryParam(\"tpl\").orElse(\"index\");\n    String view = switch (tpl) {\n        case \"index\" -> \"index\";\n        case \"post\"  -> \"post\";\n        default -> \"index\";\n    };\n    return ServerResponse.ok().render(view, Map.of(\\\"name\\\", tpl)); // model var is fine\n}\n```",
+                                "text": "Halo renders themes via Thymeleaf using `HaloTemplateEngine`\n(extends `org.thymeleaf.spring6.SpringWebFluxTemplateEngine`) and\nview-name resolution via `DefaultViewNameResolver`. Templates are\nultimately rendered through:\n\n- `org.thymeleaf.ITemplateEngine.process(String name, IContext ctx)`\n  (and `processThrottled`) — first argument is the template name.\n- `org.springframework.web.reactive.function.server.ServerResponse$BodyBuilder.render(String name, ...)`\n  — first argument is the view/template name.\n\nIf the template name is attacker-controlled, an attacker can select an\narbitrary template (potentially one with sensitive content) or, in some\nconfigurations, supply a template expression that gets evaluated by the\nengine, leading to information disclosure or remote code execution.\n\nVulnerable example:\n\n```java\npublic Mono<ServerResponse> handle(ServerRequest request) {\n    String tpl = request.queryParam(\"tpl\").orElse(\"index\");\n    return ServerResponse.ok().render(tpl, Map.of()); // VULNERABLE\n}\n```\n\nSafe example:\n\n```java\npublic Mono<ServerResponse> handle(ServerRequest request) {\n    String tpl = request.queryParam(\"tpl\").orElse(\"index\");\n    String view = switch (tpl) {\n        case \"index\" -> \"index\";\n        case \"post\"  -> \"post\";\n        default -> \"index\";\n    };\n    return ServerResponse.ok().render(view, Map.of(\\\"name\\\", tpl)); // model var is fine\n}\n```"
+                            },
+                            "id": "java.security.halo-ssti",
+                            "name": "java.security.halo-ssti",
+                            "properties": {
+                                "tags": [
+                                    "CWE-94",
+                                    "CWE-1336"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "SSTI via tainted template name in Halo (Thymeleaf / WebFlux)"
+                            }
+                        },
+                        {
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "fullDescription": {
+                                "markdown": "Halo exposes filesystem-backed endpoints (backup downloads, theme/plugin\ninstallation) through Spring WebFlux functional handlers. Path variables\nand query parameters from `ServerRequest` flow into `Path#resolve` and\nthen into `Files.newInputStream` / `Files.copy` / similar APIs without\na base-directory containment check, enabling path traversal.\n\nApply containment checks: `base.resolve(name).normalize().startsWith(base)`,\nor restrict the input with `FilenameUtils.getName(...)` so it cannot\ncontain path separators.",
+                                "text": "Halo exposes filesystem-backed endpoints (backup downloads, theme/plugin\ninstallation) through Spring WebFlux functional handlers. Path variables\nand query parameters from `ServerRequest` flow into `Path#resolve` and\nthen into `Files.newInputStream` / `Files.copy` / similar APIs without\na base-directory containment check, enabling path traversal.\n\nApply containment checks: `base.resolve(name).normalize().startsWith(base)`,\nor restrict the input with `FilenameUtils.getName(...)` so it cannot\ncontain path separators."
+                            },
+                            "id": "java.security.halo-path-traversal",
+                            "name": "java.security.halo-path-traversal",
+                            "properties": {
+                                "tags": [
+                                    "CWE-22"
+                                ]
+                            },
+                            "shortDescription": {
+                                "text": "Path traversal in Halo Spring WebFlux handlers"
+                            }
+                        }
+                    ],
+                    "semanticVersion": "dev-8d9acc2",
+                    "version": "analyzer/2026.05.07.5236e63"
+                }
+            },
+            "results": [
+                {
+                    "codeFlows": [
+                        {
+                            "threadFlows": [
+                                {
+                                    "locations": [
+                                        {
+                                            "executionOrder": 0,
+                                            "kinds": [
+                                                "taint"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.theme.endpoint.ThemeEndpoint#upgradeFromUri(org.springframework.web.reactive.function.server.ServerRequest):2:(%3 = request.bodyToMono(%2))",
+                                                        "fullyQualifiedName": "run.halo.app.theme.endpoint.ThemeEndpoint#upgradeFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Call to \"bodyToMono\" puts $UNTRUSTED data to a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 70,
+                                                        "endLine": 296,
+                                                        "startColumn": 23,
+                                                        "startLine": 296
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 1,
+                                            "kinds": [
+                                                "call"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.theme.endpoint.ThemeEndpoint#upgradeFromUri(org.springframework.web.reactive.function.server.ServerRequest):4:(%5 = %3.map(%4))",
+                                                        "fullyQualifiedName": "run.halo.app.theme.endpoint.ThemeEndpoint#upgradeFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Calling \"map\" with $UNTRUSTED data at a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 45,
+                                                        "endLine": 297,
+                                                        "startColumn": 14,
+                                                        "startLine": 297
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 2,
+                                            "kinds": [
+                                                "return"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.theme.endpoint.ThemeEndpoint#upgradeFromUri(org.springframework.web.reactive.function.server.ServerRequest):4:(%5 = %3.map(%4))",
+                                                        "fullyQualifiedName": "run.halo.app.theme.endpoint.ThemeEndpoint#upgradeFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Method \"map\" propagates $UNTRUSTED data from a local variable to a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 45,
+                                                        "endLine": 297,
+                                                        "startColumn": 14,
+                                                        "startLine": 297
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 3,
+                                            "kinds": [
+                                                "unknown"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.theme.endpoint.ThemeEndpoint#upgradeFromUri(org.springframework.web.reactive.function.server.ServerRequest):8:(content = %5.flatMapMany(%8))",
+                                                        "fullyQualifiedName": "run.halo.app.theme.endpoint.ThemeEndpoint#upgradeFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Calling \"flatMapMany\" with $UNTRUSTED data at a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 54,
+                                                        "endLine": 298,
+                                                        "startColumn": 14,
+                                                        "startLine": 298
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 4,
+                                            "kinds": [
+                                                "unknown"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):0:(%0 = this.webClient)",
+                                                        "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Entering \"fetch\" with $UNTRUSTED data at \"uri\""
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 43,
+                                                        "endLine": 50,
+                                                        "startColumn": 12,
+                                                        "startLine": 50
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 5,
+                                            "kinds": [
+                                                "taint"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):2:(%2 = %1.uri(uri))",
+                                                        "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Potential SSRF in Halo: untrusted data (Spring MVC/WebFlux/servlet input) flows to an outbound network operation (WebClient, RestTemplate, URL.openConnection, URI/URL constructors used as fetch targets, etc.) without strict destination controls."
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 22,
+                                                        "endLine": 52,
+                                                        "startColumn": 14,
+                                                        "startLine": 52
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "threadFlows": [
+                                {
+                                    "locations": [
+                                        {
+                                            "executionOrder": 0,
+                                            "kinds": [
+                                                "taint"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.theme.endpoint.ThemeEndpoint#installFromUri(org.springframework.web.reactive.function.server.ServerRequest):1:(%1 = request.bodyToMono(%0))",
+                                                        "fullyQualifiedName": "run.halo.app.theme.endpoint.ThemeEndpoint#installFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Call to \"bodyToMono\" puts $UNTRUSTED data to a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 70,
+                                                        "endLine": 309,
+                                                        "startColumn": 23,
+                                                        "startLine": 309
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 1,
+                                            "kinds": [
+                                                "call"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.theme.endpoint.ThemeEndpoint#installFromUri(org.springframework.web.reactive.function.server.ServerRequest):3:(%3 = %1.map(%2))",
+                                                        "fullyQualifiedName": "run.halo.app.theme.endpoint.ThemeEndpoint#installFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Calling \"map\" with $UNTRUSTED data at a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 45,
+                                                        "endLine": 310,
+                                                        "startColumn": 14,
+                                                        "startLine": 310
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 2,
+                                            "kinds": [
+                                                "return"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.theme.endpoint.ThemeEndpoint#installFromUri(org.springframework.web.reactive.function.server.ServerRequest):3:(%3 = %1.map(%2))",
+                                                        "fullyQualifiedName": "run.halo.app.theme.endpoint.ThemeEndpoint#installFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Method \"map\" propagates $UNTRUSTED data from a local variable to a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 45,
+                                                        "endLine": 310,
+                                                        "startColumn": 14,
+                                                        "startLine": 310
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 3,
+                                            "kinds": [
+                                                "unknown"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.theme.endpoint.ThemeEndpoint#installFromUri(org.springframework.web.reactive.function.server.ServerRequest):7:(content = %3.flatMapMany(%6))",
+                                                        "fullyQualifiedName": "run.halo.app.theme.endpoint.ThemeEndpoint#installFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Calling \"flatMapMany\" with $UNTRUSTED data at a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 54,
+                                                        "endLine": 311,
+                                                        "startColumn": 14,
+                                                        "startLine": 311
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 4,
+                                            "kinds": [
+                                                "unknown"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):0:(%0 = this.webClient)",
+                                                        "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Entering \"fetch\" with $UNTRUSTED data at \"uri\""
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 43,
+                                                        "endLine": 50,
+                                                        "startColumn": 12,
+                                                        "startLine": 50
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 5,
+                                            "kinds": [
+                                                "taint"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):2:(%2 = %1.uri(uri))",
+                                                        "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Potential SSRF in Halo: untrusted data (Spring MVC/WebFlux/servlet input) flows to an outbound network operation (WebClient, RestTemplate, URL.openConnection, URI/URL constructors used as fetch targets, etc.) without strict destination controls."
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 22,
+                                                        "endLine": 52,
+                                                        "startColumn": 14,
+                                                        "startLine": 52
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "threadFlows": [
+                                {
+                                    "locations": [
+                                        {
+                                            "executionOrder": 0,
+                                            "kinds": [
+                                                "taint"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.core.endpoint.console.PluginEndpoint#upgradeFromUri(org.springframework.web.reactive.function.server.ServerRequest):2:(%3 = request.bodyToMono(%2))",
+                                                        "fullyQualifiedName": "run.halo.app.core.endpoint.console.PluginEndpoint#upgradeFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Call to \"bodyToMono\" puts $UNTRUSTED data to a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 70,
+                                                        "endLine": 403,
+                                                        "startColumn": 23,
+                                                        "startLine": 403
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 1,
+                                            "kinds": [
+                                                "call"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.core.endpoint.console.PluginEndpoint#upgradeFromUri(org.springframework.web.reactive.function.server.ServerRequest):4:(%5 = %3.map(%4))",
+                                                        "fullyQualifiedName": "run.halo.app.core.endpoint.console.PluginEndpoint#upgradeFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Calling \"map\" with $UNTRUSTED data at a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 45,
+                                                        "endLine": 404,
+                                                        "startColumn": 14,
+                                                        "startLine": 404
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 2,
+                                            "kinds": [
+                                                "return"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.core.endpoint.console.PluginEndpoint#upgradeFromUri(org.springframework.web.reactive.function.server.ServerRequest):4:(%5 = %3.map(%4))",
+                                                        "fullyQualifiedName": "run.halo.app.core.endpoint.console.PluginEndpoint#upgradeFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Method \"map\" propagates $UNTRUSTED data from a local variable to a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 45,
+                                                        "endLine": 404,
+                                                        "startColumn": 14,
+                                                        "startLine": 404
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 3,
+                                            "kinds": [
+                                                "unknown"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.core.endpoint.console.PluginEndpoint#upgradeFromUri(org.springframework.web.reactive.function.server.ServerRequest):8:(content = %5.flatMapMany(%8))",
+                                                        "fullyQualifiedName": "run.halo.app.core.endpoint.console.PluginEndpoint#upgradeFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Calling \"flatMapMany\" with $UNTRUSTED data at a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 62,
+                                                        "endLine": 405,
+                                                        "startColumn": 14,
+                                                        "startLine": 405
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 4,
+                                            "kinds": [
+                                                "unknown"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):0:(%0 = this.webClient)",
+                                                        "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Entering \"fetch\" with $UNTRUSTED data at \"uri\""
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 43,
+                                                        "endLine": 50,
+                                                        "startColumn": 12,
+                                                        "startLine": 50
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 5,
+                                            "kinds": [
+                                                "taint"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):2:(%2 = %1.uri(uri))",
+                                                        "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Potential SSRF in Halo: untrusted data (Spring MVC/WebFlux/servlet input) flows to an outbound network operation (WebClient, RestTemplate, URL.openConnection, URI/URL constructors used as fetch targets, etc.) without strict destination controls."
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 22,
+                                                        "endLine": 52,
+                                                        "startColumn": 14,
+                                                        "startLine": 52
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "threadFlows": [
+                                {
+                                    "locations": [
+                                        {
+                                            "executionOrder": 0,
+                                            "kinds": [
+                                                "taint"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.core.endpoint.console.PluginEndpoint#installFromUri(org.springframework.web.reactive.function.server.ServerRequest):1:(%1 = request.bodyToMono(%0))",
+                                                        "fullyQualifiedName": "run.halo.app.core.endpoint.console.PluginEndpoint#installFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Call to \"bodyToMono\" puts $UNTRUSTED data to a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 70,
+                                                        "endLine": 415,
+                                                        "startColumn": 23,
+                                                        "startLine": 415
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 1,
+                                            "kinds": [
+                                                "call"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.core.endpoint.console.PluginEndpoint#installFromUri(org.springframework.web.reactive.function.server.ServerRequest):3:(%3 = %1.map(%2))",
+                                                        "fullyQualifiedName": "run.halo.app.core.endpoint.console.PluginEndpoint#installFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Calling \"map\" with $UNTRUSTED data at a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 45,
+                                                        "endLine": 416,
+                                                        "startColumn": 14,
+                                                        "startLine": 416
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 2,
+                                            "kinds": [
+                                                "return"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.core.endpoint.console.PluginEndpoint#installFromUri(org.springframework.web.reactive.function.server.ServerRequest):3:(%3 = %1.map(%2))",
+                                                        "fullyQualifiedName": "run.halo.app.core.endpoint.console.PluginEndpoint#installFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Method \"map\" propagates $UNTRUSTED data from a local variable to a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 45,
+                                                        "endLine": 416,
+                                                        "startColumn": 14,
+                                                        "startLine": 416
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 3,
+                                            "kinds": [
+                                                "unknown"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.core.endpoint.console.PluginEndpoint#installFromUri(org.springframework.web.reactive.function.server.ServerRequest):7:(content = %3.flatMapMany(%6))",
+                                                        "fullyQualifiedName": "run.halo.app.core.endpoint.console.PluginEndpoint#installFromUri"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Calling \"flatMapMany\" with $UNTRUSTED data at a local variable"
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 62,
+                                                        "endLine": 417,
+                                                        "startColumn": 14,
+                                                        "startLine": 417
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 4,
+                                            "kinds": [
+                                                "unknown"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):0:(%0 = this.webClient)",
+                                                        "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Entering \"fetch\" with $UNTRUSTED data at \"uri\""
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 43,
+                                                        "endLine": 50,
+                                                        "startColumn": 12,
+                                                        "startLine": 50
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "executionOrder": 5,
+                                            "kinds": [
+                                                "taint"
+                                            ],
+                                            "location": {
+                                                "logicalLocations": [
+                                                    {
+                                                        "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):2:(%2 = %1.uri(uri))",
+                                                        "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                                    }
+                                                ],
+                                                "message": {
+                                                    "text": "Potential SSRF in Halo: untrusted data (Spring MVC/WebFlux/servlet input) flows to an outbound network operation (WebClient, RestTemplate, URL.openConnection, URI/URL constructors used as fetch targets, etc.) without strict destination controls."
+                                                },
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                                        "uriBaseId": "%SRCROOT%"
+                                                    },
+                                                    "region": {
+                                                        "endColumn": 22,
+                                                        "endLine": 52,
+                                                        "startColumn": 14,
+                                                        "startLine": 52
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "level": "error",
+                    "locations": [
+                        {
+                            "logicalLocations": [
+                                {
+                                    "decoratedName": "(id:388)run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch(java.net.URI):2:(%2 = %1.uri(uri))",
+                                    "fullyQualifiedName": "run.halo.app.infra.DefaultReactiveUrlDataBufferFetcher#fetch"
+                                }
+                            ],
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "application/src/main/java/run/halo/app/infra/DefaultReactiveUrlDataBufferFetcher.java",
+                                    "uriBaseId": "%SRCROOT%"
+                                },
+                                "region": {
+                                    "endColumn": 22,
+                                    "endLine": 52,
+                                    "startColumn": 14,
+                                    "startLine": 52
+                                }
+                            }
+                        }
+                    ],
+                    "message": {
+                        "text": "Potential SSRF in Halo: untrusted data (Spring MVC/WebFlux/servlet input) flows to an outbound network operation (WebClient, RestTemplate, URL.openConnection, URI/URL constructors used as fetch targets, etc.) without strict destination controls."
+                    },
+                    "partialFingerprints": {
+                        "vulnerabilityWithTraceHash/v1": "lD5Pi2gO1qHrCNIu0AqR2RhAXtSfe7Ms1ADTwlVSXs4=",
+                        "vulnerabilitySourceSinkHash/v1": "bVmf2nDiCMqr7EIE0j5kHjdgVpoTHhnBT7fYdH6+x4M="
+                    },
+                    "ruleId": "java.security.halo-ssrf"
+                }
+            ]
+        }
+    ]
+}

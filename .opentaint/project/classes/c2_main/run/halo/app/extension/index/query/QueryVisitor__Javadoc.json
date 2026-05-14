@@ -1,0 +1,1 @@
+{"doc":" A visitor that visits a query and returns the matching extension names.\n\n @param <E> the type of extension\n @author johnniang\n @since 2.22.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

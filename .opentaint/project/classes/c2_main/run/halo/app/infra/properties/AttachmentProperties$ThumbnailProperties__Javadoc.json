@@ -1,0 +1,1 @@
+{"doc":"","fields":[{"name":"disabled","doc":" Whether to disable thumbnail generation.\n"},{"name":"concurrentThreads","doc":" The concurrent threads for thumbnail generation.\n"},{"name":"quality","doc":" The quality of generated thumbnails, value between 0.0 and 1.0.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

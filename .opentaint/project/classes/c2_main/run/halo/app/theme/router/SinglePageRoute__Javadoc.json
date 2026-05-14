@@ -1,0 +1,1 @@
+{"doc":" The {@link SinglePageRoute} for route request to specific template <code>page.html</code>.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"setQuickRouteMap","paramTypes":["java.util.Map"],"doc":" Set quickRouteMap. This method is only for testing.\n\n @param quickRouteMap fresh quickRouteMap.\n"}],"constructors":[]}

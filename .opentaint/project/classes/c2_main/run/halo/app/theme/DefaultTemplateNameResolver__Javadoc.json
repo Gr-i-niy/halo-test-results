@@ -1,0 +1,1 @@
+{"doc":" A default implementation of {@link TemplateNameResolver}, It will be provided for plugins to\n resolve template name.\n\n @author guqing\n @since 2.11.0\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

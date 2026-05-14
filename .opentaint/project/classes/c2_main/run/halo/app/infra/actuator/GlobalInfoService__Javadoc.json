@@ -1,0 +1,1 @@
+{"doc":" Global info service.\n\n @author johnniang\n @since 2.20.0\n","fields":[],"enumConstants":[],"methods":[{"name":"getGlobalInfo","paramTypes":[],"doc":" Get global info.\n\n @return global info\n"}],"constructors":[]}

@@ -1,0 +1,1 @@
+{"doc":" User pre-creating handler.\n\n @author johnniang\n @since 2.20.8\n","fields":[],"enumConstants":[],"methods":[{"name":"preCreating","paramTypes":["run.halo.app.core.extension.User"],"doc":" Do something before user creating.\n\n @param user modifiable user detail\n @return {@code Mono.empty()} if handling successfully.\n"}],"constructors":[]}

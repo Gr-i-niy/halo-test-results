@@ -1,0 +1,1 @@
+{"doc":" A query object for {@link Post} list.\n\n @author guqing\n @since 2.0.0\n","fields":[],"enumConstants":[],"methods":[{"name":"toListOptions","paramTypes":[],"doc":" Build a list options from the query object.\n\n @return a list options\n"}],"constructors":[]}
